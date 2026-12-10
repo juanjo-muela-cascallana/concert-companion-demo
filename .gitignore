@@ -1,0 +1,7 @@
+tasks/
+logs/
+Concert_Companion_Product_Spec.md
+.DS_Store
+.cc_check/
+node_modules/
+app/shots/

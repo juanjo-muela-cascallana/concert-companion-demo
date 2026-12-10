@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's Concert Companion · Mockup A (quiet tag)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+/* Symphonic Orchestra design system: near-black ground, ivory ink, one burgundy accent, EB Garamond,
+   hairlines not boxes, square corners, small caps for labels and movements, dotted leaders to durations. */
+:root{color-scheme:dark;--ground:#0d0b0c;--surface:#161214;--ink:#efe6e1;--ink-muted:#c9bcb6;--ink-subtle:#9d908a;--accent:#cc6175;--burgundy:#8c2a3c;--burgundy-deep:#5e1c29;--rule:#5a1f2b;
+ --serif:"EB Garamond",Garamond,"Times New Roman",serif;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;
+ --str:var(--ink);--ww:var(--ink-muted);--br:var(--ink-subtle);--pc:var(--accent)}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}
+button{font-family:var(--serif);color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.w:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+a{color:var(--accent)}
+.eb{font-size:14px;line-height:1.4;letter-spacing:.16em;font-variant:small-caps;color:var(--accent);text-transform:lowercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.bar .in{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s6);max-width:1100px;margin:0 auto;min-height:60px}
+.menu{width:44px;height:44px;border:1px solid var(--ink-subtle);background:none;display:grid;place-items:center;flex:none}
+.menu svg{width:18px;height:18px}
+.brand{font-size:18px;font-style:italic;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrls{margin-left:auto;display:flex;gap:var(--s2);flex:none}
+.seg{display:inline-flex;border:1px solid var(--ink-subtle)}
+.seg button{border:0;background:none;padding:0 9px;min-height:32px;font-size:15px;color:var(--ink-subtle)}
+.seg button+button{border-left:1px solid var(--ink-subtle)}
+.seg button[aria-pressed=true]{background:var(--burgundy-deep);color:var(--ink)}
+@media(max-width:430px){.brand{display:none}.bar .in{padding:var(--s2) var(--s4)}}
+
+/* sidebar */
+#side{position:fixed;top:0;bottom:0;left:0;width:min(280px,82vw);background:var(--ground);border-right:1px solid var(--rule);z-index:30;transform:translateX(-100%);transition:transform .25s;padding:var(--s8) var(--s6);overflow-y:auto}
+#side.open{transform:none}
+#side .h{font-size:28px;line-height:1.2;margin:0 0 var(--s1)}
+#side .k{font-size:15px;font-style:italic;color:var(--ink-subtle);margin:0 0 var(--s6)}
+#side nav a{display:flex;align-items:center;min-height:48px;text-decoration:none;color:var(--ink-muted);font-size:18px;border-bottom:1px solid var(--rule)}
+#side nav a[aria-current=page]{color:var(--accent)}
+#side hr{display:none}
+#scrim{position:fixed;inset:0;background:#0d0b0cd9;z-index:25;display:none}
+#scrim.on{display:block}
+.layout{max-width:1100px;margin:0 auto}
+@media(min-width:960px){
+ .menu{display:none}
+ #side{position:sticky;top:61px;height:calc(100vh - 61px);transform:none;transition:none;width:240px;z-index:1}
+ #side .h{display:none}#scrim{display:none!important}
+ .layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s8)}
+}
+main{padding:0 var(--s6)}
+@media(min-width:600px){main{padding:0 var(--s8)}}
+main section{display:none;padding:var(--s8) 0 var(--s16);max-width:640px}
+main section.on{display:block}
+.hero{padding-bottom:var(--s6);margin-bottom:var(--s6);border-bottom:1px solid var(--rule)}
+.kick{font-size:18px;font-style:italic;color:var(--ink-muted);margin:var(--s2) 0 0}
+.hero h1{font-size:clamp(36px,10vw,44px);line-height:1.05;letter-spacing:-.01em}
+.hero .eb{margin:0 0 var(--s2)}
+h2{font-size:28px;line-height:1.2;margin-bottom:var(--s1)}
+.sub{font-size:18px;font-style:italic;color:var(--ink-muted);margin:0 0 var(--s6);max-width:34em}
+
+/* now playing */
+.trk .where{margin:0 0 var(--s2)}
+.trk h3{font-size:28px;line-height:1.2}
+.trk .meta{font-size:15px;color:var(--ink-subtle);margin:var(--s1) 0 0}
+.clap{display:block;font-style:italic;color:var(--ink-muted);margin:var(--s3) 0 0}
+.trk ul{margin:var(--s4) 0 0;padding:var(--s4) 0 0 1.1em;border-top:1px solid var(--rule);color:var(--ink-muted);max-width:34em}
+.trk li{margin:0 0 var(--s3)}
+.pager{display:flex;gap:var(--s3);margin-top:var(--s6)}
+.pager button{flex:1;min-height:52px;border:1px solid var(--ink-subtle);background:none;font-size:18px;color:var(--ink-muted)}
+.pager button.next{background:var(--burgundy-deep);color:var(--ink);border-color:var(--accent)}
+.pager button:disabled{opacity:.35}
+.dots{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s6) 0 0}
+.dots button{width:34px;height:34px;border:1px solid var(--rule);background:none;font-size:15px;color:var(--ink-subtle);padding:0}
+.dots button.done{color:var(--ink-muted);border-color:var(--ink-subtle)}
+.dots button.cur{background:var(--burgundy-deep);color:var(--ink);border-color:var(--accent)}
+
+/* stage */
+.pieces{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4);font-size:15px;color:var(--ink-subtle);font-style:italic}
+.pieces button,.subs button,.fbar button{min-height:36px;padding:0 var(--s3);border:1px solid var(--ink-subtle);background:none;font-size:16px;color:var(--ink-muted);font-style:normal}
+.pieces button[aria-pressed=true],.subs button[aria-pressed=true],.fbar button[aria-pressed=true]{background:var(--burgundy-deep);color:var(--ink);border-color:var(--accent)}
+.amp{position:relative;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.amp::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#5a1f2b33 1px,transparent 1px),linear-gradient(90deg,#5a1f2b33 1px,transparent 1px);background-size:32px 32px}
+.amp .cap{position:absolute;z-index:1;font-size:14px;letter-spacing:.16em;font-variant:small-caps;text-transform:lowercase;color:var(--ink-subtle)}
+.amp .tl{top:var(--s2);left:0}.amp .tr{top:var(--s2);right:0}.amp .bl{bottom:var(--s2);left:0}.amp .br{bottom:var(--s2);right:0}
+.fig{position:relative;aspect-ratio:900/540;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.w{cursor:pointer;transition:opacity .25s}
+.w path{fill:var(--ground);stroke:var(--c);stroke-opacity:.55;stroke-width:1;transition:fill .25s,stroke-opacity .25s}
+.w text{fill:var(--ink-muted);font:400 var(--fs,24px) var(--serif);letter-spacing:.04em;font-variant:small-caps;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.hov .w:not(.lit){opacity:.3}
+.w.lit path,.w.sel path{fill:var(--burgundy-deep);stroke:var(--accent);stroke-opacity:1}
+.w.lit text,.w.sel text{fill:var(--ink)}
+.w.off{opacity:.12}
+.guide{fill:none;stroke:var(--rule);stroke-width:1;stroke-dasharray:2 6}
+.pod circle{fill:none;stroke:var(--ink-muted);stroke-width:1}
+.me circle{fill:var(--accent);stroke:var(--ground);stroke-width:2}
+.me .ring{fill:none;stroke:var(--accent);stroke-width:1;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{r:8;opacity:1}100%{r:22;opacity:0}}
+#tip{position:absolute;z-index:3;pointer-events:none;background:var(--surface);border:1px solid var(--rule);padding:var(--s2) var(--s3);display:none;white-space:nowrap;transform:translate(-50%,-115%)}
+#tip b{display:block;font-weight:500;font-size:18px}
+#tip span{font-size:15px;color:var(--ink-subtle)}
+.mk{display:inline-block;width:9px;height:9px;margin-right:7px;vertical-align:0}
+.mk.str{background:var(--ink)}.mk.ww{border:1px solid var(--ink-muted)}.mk.br{background:var(--ink-subtle);transform:rotate(45deg) scale(.85)}.mk.pc{background:var(--accent);border-radius:50%}
+#tip i{display:none}
+.fbar{position:sticky;bottom:var(--s3);z-index:4;margin:var(--s6) 0 0;display:flex;gap:var(--s2);flex-wrap:wrap;padding:var(--s2) 0;background:var(--ground)}
+.fbar i{display:none}
+@media(max-width:600px){.fbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fbar button{flex:none}}
+.hint{font-size:15px;font-style:italic;color:var(--ink-subtle);margin:var(--s2) 0 0}
+#drw{position:fixed;z-index:40;background:#0d0b0cf2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:var(--s8) var(--s6)}
+@media(min-width:760px){#drw{top:0;bottom:0;right:0;width:400px;border-width:0 0 0 1px;transform:translateX(100%)}}
+@media(max-width:759px){#drw{left:0;right:0;bottom:0;max-height:80vh;border-width:1px 0 0;transform:translateY(105%)}}
+#drw{visibility:hidden}#drw.open{transform:none;visibility:visible}
+#drw .x{position:absolute;top:var(--s2);right:var(--s2);width:44px;height:44px;border:0;background:none;color:var(--ink-subtle);font-size:26px}
+.badge{font-size:14px;letter-spacing:.16em;font-variant:small-caps;text-transform:lowercase;color:var(--accent)}
+.badge i{display:none}
+#drw h3{font-size:28px;line-height:1.2;margin:var(--s2) 0 var(--s1)}
+#drw .n{font-size:18px;font-style:italic;color:var(--ink-muted);margin:0 0 var(--s6);padding-bottom:var(--s6);border-bottom:1px solid var(--rule)}
+.subs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s6)}
+.pr{margin:0 0 var(--s4)}
+.pr .lb,#drw h4{font-size:14px;letter-spacing:.16em;font-variant:small-caps;text-transform:lowercase;color:var(--ink-subtle);font-weight:400;margin:0 0 var(--s2)}
+.pr .tr{position:relative;height:6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pr .fill{position:absolute;top:-1px;bottom:-1px;background:var(--accent)}
+.pr .tk{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--ink-subtle)}
+.pr .ax{position:relative;height:22px;font-size:15px;color:var(--ink-subtle);font-style:italic}
+.pr .ax span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.pr .un{height:6px;border-top:1px dotted var(--ink-subtle);border-bottom:1px dotted var(--ink-subtle)}
+#drw h4{margin-top:var(--s6)}
+#drw p{margin:0 0 var(--s3);color:var(--ink-muted)}
+
+/* program */
+.piece{border-top:1px solid var(--rule)}
+.piece:first-of-type{border-top:0}
+.piece>summary{list-style:none;cursor:pointer;padding:var(--s6) 40px var(--s6) 0;position:relative}
+.piece>summary::-webkit-details-marker{display:none}
+.piece>summary::after{content:"+";position:absolute;right:0;top:var(--s6);font-size:28px;line-height:1;color:var(--ink-subtle)}
+.piece[open]>summary::after{content:"–"}
+.piece .comp{margin:0 0 var(--s2)}
+.piece .comp small{font-size:15px;color:var(--ink-subtle);letter-spacing:0;font-variant:normal;margin-left:var(--s2)}
+.piece h3{font-size:28px;line-height:1.2}
+.piece .pm{font-size:18px;font-style:italic;color:var(--ink-muted);margin:var(--s1) 0 0}
+.piece .pb{padding:0 0 var(--s12)}
+.piece .pb>p{color:var(--ink-muted);margin:0 0 var(--s4);max-width:34em}
+.fact{font-style:italic}
+details.mv{border-top:1px solid var(--rule)}
+details.mv:last-child{border-bottom:1px solid var(--rule)}
+details.mv summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:var(--s2);padding:var(--s3) 0;min-height:48px}
+details.mv summary::-webkit-details-marker{display:none}
+details.mv summary b{font-weight:400;font-size:17px;letter-spacing:.06em;font-variant:small-caps;color:var(--ink-muted)}
+details.mv summary .ld{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-4px)}
+details.mv summary span{font-size:15px;color:var(--ink-subtle);white-space:nowrap}
+details.mv[open] summary b{color:var(--ink)}
+details.mv ul{margin:0;padding:0 0 var(--s4) 1.1em;color:var(--ink-muted);max-width:34em}
+details.mv li{margin:0 0 var(--s3)}
+.inter{text-align:center;padding:var(--s6) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:var(--s8) 0}
+.inter .eb{display:block}
+.g{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted var(--accent);text-underline-offset:4px}
+.src{font-size:15px;color:var(--ink-subtle);margin-top:var(--s12);padding-top:var(--s6);border-top:1px solid var(--rule)}
+
+/* etiquette */
+.rules{list-style:none;padding:0;margin:0}
+.rules li{padding:var(--s4) 0;border-top:1px solid var(--rule);color:var(--ink-muted)}
+.rules b{display:block;font-weight:500;font-size:20px;color:var(--ink);margin-bottom:var(--s1)}
+.gl{margin-top:var(--s16)}
+.gl h3{font-size:28px;margin-bottom:var(--s4)}
+.gl dl{margin:0}
+.gl dl>div{padding:var(--s3) 0;border-top:1px solid var(--rule)}
+.gl dt{font-size:17px;letter-spacing:.06em;font-variant:small-caps;color:var(--ink)}
+.gl dd{margin:0;color:var(--ink-muted)}
+
+/* note */
+.note p{margin:0 0 var(--s4);color:var(--ink-muted);max-width:34em}
+.note .mo{padding:var(--s4) 0 0;border-top:1px solid var(--rule)}
+.note .sig{font-style:italic;font-size:24px;color:var(--ink)}
+.draft{display:inline-block;font-size:15px;color:var(--ink-subtle);font-style:italic;border:1px solid var(--rule);background:var(--surface);padding:var(--s1) var(--s3);margin-bottom:var(--s6)}
+
+/* glossary popup */
+#pop{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--rule);padding:var(--s4) var(--s6);z-index:50;display:none}
+#pop.on{display:block}
+#pop b{font-weight:500;font-size:20px}
+#pop p{margin:var(--s1) 0 0;color:var(--ink-muted)}
+#pop button{position:absolute;top:var(--s1);right:var(--s1);width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--ink-subtle)}
+
+/* ===== P1-01 mockup: live tracker layer (shared by variants A and B) ===== */
+/* tracker card crossfade: old and new layers share one grid cell; height eases between them */
+.card{display:grid}
+.card>.lay{grid-area:1/1;align-self:start;transition:opacity .3s ease}
+.card>.lay.in,.card>.lay.out{opacity:0}
+.card>.lay.out{pointer-events:none}
+.card.xf{overflow:hidden;transition:height .3s ease}
+/* step grid: "live" marker = thin underline, distinct from "current" fill */
+.dots button{position:relative}
+.dots button.live::after{content:"";position:absolute;left:6px;right:6px;bottom:-5px;height:2px;background:var(--accent)}
+.dots.off button.live::after{background:var(--ink-subtle)}
+/* demo / replay disclosure */
+.demo{margin-top:var(--s8);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.demo>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;position:relative;padding-right:40px}
+.demo>summary::-webkit-details-marker{display:none}
+.demo>summary::after{content:"+";position:absolute;right:0;font-size:24px;line-height:1;color:var(--ink-subtle)}
+.demo[open]>summary::after{content:"–"}
+.demo>summary .eb{color:var(--ink-subtle)}
+.dc{padding:0 0 var(--s4)}
+.dc .row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.dc .btn{min-height:44px;min-width:44px;padding:0 var(--s4);border:1px solid var(--ink-subtle);background:none;font-size:17px;color:var(--ink-muted)}
+.dc .btn.pri{background:var(--burgundy-deep);color:var(--ink);border-color:var(--accent)}
+.dc .seg button{min-height:44px;padding:0 12px}
+.dc .lbl{font-size:15px;font-style:italic;color:var(--ink-subtle);margin-left:var(--s2)}
+.dc .clk{font-size:15px;color:var(--ink-subtle);margin:var(--s3) 0 0}
+/* review-only panel (not product UI) */
+#rv{position:fixed;right:var(--s3);bottom:var(--s3);z-index:60;width:min(270px,calc(100vw - 24px));background:var(--surface);border:1px dashed var(--ink-subtle);font-size:15px;line-height:1.4;color:var(--ink-muted)}
+#rv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);min-height:40px;padding:0 var(--s3);font-style:italic;color:var(--ink-subtle)}
+#rv>summary::-webkit-details-marker{display:none}
+#rv>summary::after{content:"+";margin-left:auto;font-style:normal}
+#rv[open]>summary::after{content:"–"}
+#rv .b{display:grid;gap:var(--s1);padding:0 var(--s3) var(--s3)}
+#rv button{text-align:left;min-height:36px;padding:0 var(--s2);border:1px solid var(--rule);background:none;font-size:15px;color:var(--ink-muted)}
+#rv button[aria-pressed=true]{background:var(--burgundy-deep);color:var(--ink);border-color:var(--accent)}
+#rv button:disabled{opacity:.35}
+#rv .st{margin:var(--s1) 0 0;font-size:14px;color:var(--ink-subtle)}
+
+/* ===== Variant A, "Quiet tag": text tag in the tracker eyebrow line ===== */
+.trk .where{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s3);row-gap:var(--s1)}
+.ltag{margin-left:auto;white-space:nowrap}
+.ltag.m{color:var(--ink-muted)}
+.ltag.o{color:var(--ink-subtle)}
+.ltag button{font:inherit;letter-spacing:inherit;font-variant:inherit;text-transform:inherit;color:var(--accent);background:none;border:0;padding:0 var(--s1);min-height:44px;min-width:44px;margin:-12px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <button class="menu" id="menuBtn" aria-label="Menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+  <span class="brand" data-t="brand">Concert companion</span>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Language" id="langSeg"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    <div class="seg" role="group" aria-label="Detail level" id="lvlSeg"><button data-lvl="0" data-t="l0">New</button><button data-lvl="1" data-t="l1">Curious</button><button data-lvl="2" data-t="l2">Nerd</button></div>
+  </div>
+</div></div>
+<div id="scrim"></div>
+<div class="layout">
+<aside id="side" aria-label="Sections">
+  <p class="h" data-t="brand">Concert companion</p>
+  <p class="k" data-t="kick">UC Berkeley Philharmonia Orchestra · Hertz Hall · Sat 5 Dec, 7:30 pm</p>
+  <nav id="tabs">
+  <a href="#now" data-t="tNow">Now playing</a>
+  <hr>
+  <a href="#stage" data-t="tStage">The stage</a>
+  <a href="#program" data-t="tProg">Program</a>
+  <a href="#etiquette" data-t="tEtq">Etiquette</a>
+  <a href="#juanjo" data-t="tJ">From Juanjo</a>
+  </nav>
+</aside>
+<main>
+
+<section id="now">
+  <div class="hero"><p class="eb">UC Berkeley Philharmonia Orchestra</p><h1 data-t="title">Tonight’s concert companion</h1><p class="kick" data-t="kick2">Hertz Hall · Saturday 5 December · 7:30 pm</p></div>
+  <h2 data-t="nowH">Where are we now?</h2>
+  <p class="sub" data-t="nowS">Tap Next as the evening moves on. You will always see what is happening and what to listen for.</p>
+  <div class="trk" id="trk"><div class="card" id="card"></div><div class="pager" id="pager"></div><div class="dots" id="dots"></div></div>
+  <details class="demo" id="demo"><summary><span class="eb" data-t="demo">Demo / replay</span></summary><div class="dc" id="dc"></div></details>
+</section>
+
+<section id="stage">
+  <h2 data-t="stH">The stage, from your seat</h2>
+  <p class="sub" data-t="stS">You are looking at the orchestra from the audience. Tap any section. The glowing dot is me, third stand of the violas.</p>
+  <div class="pieces" id="pieces2"></div>
+  <div class="amp">
+    <span class="cap tl" data-t="sr">Stage right ←</span><span class="cap tr" data-t="sl">→ Stage left</span>
+    <span class="cap bl">Hertz Hall</span><span class="cap br" data-t="audC">Audience ↓</span>
+    <div class="fig" id="fig"><svg id="map" viewBox="0 0 900 540" role="group" aria-label="Stage plan"></svg><div id="tip"></div></div>
+  </div>
+  <div class="fbar" id="fbar"></div>
+  <p class="hint" data-t="hint">Hover or tap a section · Esc closes</p>
+</section>
+
+<section id="program">
+  <h2 data-t="pgH">Tonight’s program</h2>
+  <p class="sub" data-t="pgS">About 85 minutes of music with one intermission. Dotted words have a short definition: tap them.</p>
+  <div id="pieces"></div>
+  <p class="src" data-t="src">Notes draw on program notes from the San Francisco Symphony, Boston Symphony, Berliner Philharmoniker and Cleveland Orchestra, and on UC Berkeley Department of Music pages.</p>
+</section>
+
+<section id="etiquette">
+  <h2 data-t="etH">Concert etiquette in 30 seconds</h2>
+  <p class="sub" data-t="etS">No dress code and no exam. A few habits make the evening smoother for everyone.</p>
+  <ul class="rules" id="rules"></ul>
+  <div class="gl"><h3 data-t="glH">Glossary</h3><dl id="gloss"></dl></div>
+</section>
+
+<section id="juanjo">
+  <h2 data-t="jH">A note from Juanjo</h2>
+  <div class="note"><div id="jtext"></div><p class="sig">— Juanjo</p></div>
+</section>
+</main>
+</div>
+
+<aside id="drw" aria-label="Section details" aria-hidden="true"><button class="x" id="drwX" aria-label="Close">×</button><div id="drwB"></div></aside>
+<div id="pop" role="dialog" aria-live="polite"><button aria-label="Close" id="popX">×</button><b id="popT"></b><p id="popD"></p></div>
+<!-- Review-only control for the Phase 1 design review. Not part of the product. -->
+<details id="rv"><summary>Mockup states · review only</summary><div class="b">
+  <button data-rv="1">1 · Live, following</button>
+  <button data-rv="2">2 · Manual override</button>
+  <button data-rv="3">3 · Offline / manual</button>
+  <button data-rv="4">4 · Demo / replay running</button>
+  <button data-rv="push" id="rvPush">Simulate next live step →</button>
+  <p class="st" id="rvSt"></p>
+</div></details>
+
+<script>
+{
+/* ---------- UI strings ---------- */
+const UI={
+kick2:["Hertz Hall · Saturday 5 December · 7:30 pm","Hertz Hall · sábado 5 de diciembre · 19:30"],
+kick:["UC Berkeley Philharmonia Orchestra · Hertz Hall · Sat 5 Dec, 7:30 pm","Orquesta Philharmonia de UC Berkeley · Hertz Hall · sáb 5 dic, 19:30"],
+title:["Tonight’s concert companion","Tu guía para el concierto de esta noche"],
+brand:["Concert companion","Guía del concierto"],l0:["New","Novato"],l1:["Curious","Curioso"],l2:["Nerd","Experto"],
+tNow:["Now playing","Ahora"],tStage:["The stage","El escenario"],tProg:["Program","Programa"],tEtq:["Etiquette","Protocolo"],tJ:["From Juanjo","De Juanjo"],
+nowH:["Where are we now?","¿Por dónde vamos?"],nowS:["Tap Next as the evening moves on. You will always see what is happening and what to listen for.","Pulsa Siguiente según avance la noche. Siempre verás qué está pasando y qué escuchar."],
+stH:["The stage, from your seat","El escenario, desde tu butaca"],stS:["You are looking at the orchestra from the audience. Tap any section. The glowing dot is me, third stand of the violas.","Estás viendo la orquesta desde el público. Toca cualquier sección. El punto que brilla soy yo, en el tercer atril de violas."],
+pgH:["Tonight’s program","El programa de esta noche"],pgS:["About 85 minutes of music with one intermission. Tap a piece to open it; dotted words have a short definition.","Unos 85 minutos de música con un descanso. Toca una obra para abrirla; las palabras subrayadas tienen una definición corta."],
+src:["Notes draw on program notes from the San Francisco Symphony, Boston Symphony, Berliner Philharmoniker and Cleveland Orchestra, and on UC Berkeley Department of Music pages.","Las notas se basan en notas al programa de la San Francisco Symphony, la Boston Symphony, la Filarmónica de Berlín y la Cleveland Orchestra, y en páginas del Departamento de Música de UC Berkeley."],
+etH:["Concert etiquette in 30 seconds","El protocolo en 30 segundos"],etS:["No dress code and no exam. A few habits make the evening smoother for everyone.","Sin código de vestimenta ni examen. Unas pocas costumbres hacen la noche más agradable para todos."],
+glH:["Glossary","Glosario"],jH:["A note from Juanjo","Una nota de Juanjo"],draft:["Draft for Juanjo to edit","Borrador para que Juanjo lo edite"],
+all:["Whole orchestra","Toda la orquesta"],tap:["Tap a section on the plan or a name above to meet it.","Toca una sección del plano o un nombre de arriba para conocerla."],
+players:["players","músicos"],plays:["Playing in","Toca en"],notTonight:["Not in this piece: listen to who is.","No toca en esta obra: escucha a quien sí."],
+prev:["Back","Atrás"],next:["Next","Siguiente"],step:["Step","Paso"],of:["of","de"],
+clapY:["Applause is welcome","Puedes aplaudir"],clapN:["Hold your applause","No aplaudas todavía"],listen:["Listen for","Escucha"],
+live:["Live","En directo"],manual:["Manual","Manual"],offline:["Offline","Sin conexión"],backToLive:["Back to live","Volver al directo"],demo:["Demo / replay","Demo / repetición"],play:["Play","Reproducir"],pause:["Pause","Pausa"],restart:["Restart","Reiniciar"],speed:["Speed","Velocidad"],
+cond:["Conductor","Director"],sr:["Stage right ←","Derecha del escenario ←"],sl:["→ Stage left","→ Izquierda del escenario"],audC:["Audience ↓","Público ↓"],hint:["Hover or tap a section · Esc closes","Pasa el ratón o toca una sección · Esc cierra"],
+fAll:["All","Todas"],str:["Strings","Cuerda"],ww:["Woodwinds","Madera"],br:["Brass","Metal"],pc:["Percussion","Percusión"],who:["Who plays in","Quién toca en"],
+range:["Pitch range","Registro"],low:["Low","Grave"],high:["High","Agudo"],midC:["Middle C","Do central"],unp:["No fixed pitch: rhythm and colour","Sin altura fija: ritmo y color"],role:["Role in the orchestra","Papel en la orquesta"],ton:["Tonight","Esta noche"],aud:["Audience","Público"],inter:["Intermission","Descanso"],me:["Juanjo","Juanjo"],min:["min","min"]
+};
+/* ---------- glossary ---------- */
+const G={
+overture:["Overture","Obertura","An orchestral piece that opens an opera, played before the curtain rises.","Pieza orquestal que abre una ópera y se toca antes de que suba el telón."],
+symphony:["Symphony","Sinfonía","A large work for orchestra, usually in several separate sections called movements.","Obra grande para orquesta, normalmente dividida en varias partes llamadas movimientos."],
+movement:["Movement","Movimiento","A self-contained section of a larger work. There is a short pause between movements; don’t clap there.","Sección completa dentro de una obra mayor. Entre movimientos hay una pausa corta: no se aplaude."],
+allegro:["Allegro","Allegro","Italian for ‘cheerful’: a fast tempo. ‘Moderato’ softens it; ‘non troppo’ means ‘not too much’.","‘Alegre’ en italiano: tempo rápido. ‘Moderato’ lo suaviza; ‘non troppo’ significa ‘no demasiado’."],
+andante:["Andante con moto","Andante con moto","‘Walking pace, with motion’: a flowing, unhurried tempo.","‘A paso de caminar, con movimiento’: un tempo fluido y sin prisa."],
+moderato:["Moderato","Moderato","A moderate tempo, neither fast nor slow.","Tempo moderado, ni rápido ni lento."],
+allegretto:["Allegretto","Allegretto","‘A little allegro’: lightly fast, often dance-like.","‘Un poco allegro’: algo rápido, a menudo con aire de danza."],
+largo:["Largo","Largo","Very slow and broad.","Muy lento y amplio."],
+concertmaster:["Concertmaster","Concertino","The leader of the first violins. Walks on last, leads the tuning and shakes hands with the conductor.","Primer violín de la orquesta. Sale el último, dirige la afinación y da la mano al director."],
+principal:["Principal","Solista de sección","The leader of a section, who plays its solos and sits at the front.","Quien lidera una sección, toca sus solos y se sienta delante."],
+stand:["Stand","Atril","Two string players share one music stand. Stands are counted from the front.","Dos músicos de cuerda comparten un atril. Se cuentan desde delante."],
+tutti:["Tutti","Tutti","‘Everyone’: the whole orchestra playing together.","‘Todos’: toda la orquesta tocando a la vez."],
+pizz:["Pizzicato","Pizzicato","Plucking the strings with a finger instead of using the bow.","Pellizcar las cuerdas con el dedo en lugar de usar el arco."],
+tremolo:["Tremolo","Trémolo","Moving the bow back and forth very fast on one note: a shiver of sound.","Mover el arco muy rápido sobre una nota: un escalofrío sonoro."],
+divisi:["Divisi","Divisi","One section splits into two or more groups playing different notes.","Una sección se divide en dos o más grupos que tocan notas distintas."],
+scherzo:["Scherzo","Scherzo","‘Joke’: a quick, playful movement, usually in three beats.","‘Broma’: movimiento rápido y juguetón, normalmente a tres tiempos."],
+landler:["Ländler","Ländler","A rustic Austrian folk dance in three beats, the country cousin of the waltz.","Danza popular austriaca a tres tiempos, la prima rústica del vals."],
+celesta:["Celesta","Celesta","A keyboard instrument with small metal bars: a music-box, twinkling sound.","Instrumento de teclado con placas de metal: suena como una caja de música."],
+canon:["Canon","Canon","One voice starts a melody and another copies it a moment later, like a round.","Una voz empieza una melodía y otra la imita un poco después, como en ‘Frère Jacques’."],
+coda:["Coda","Coda","‘Tail’: the closing section of a movement.","‘Cola’: la sección final de un movimiento."],
+buffa:["Opera buffa","Ópera bufa","Comic opera in Italian, with everyday characters and fast plots.","Ópera cómica en italiano, con personajes cotidianos y tramas rápidas."],
+theme:["Theme","Tema","A main melody that the composer returns to and transforms.","Melodía principal a la que el compositor vuelve y que transforma."],
+sonata:["Sonata form","Forma sonata","The classic plan for a movement: present two themes, develop them, then bring them back.","El plan clásico de un movimiento: presentar dos temas, desarrollarlos y volver a ellos."]
+};
+/* ---------- instruments ---------- */
+const S=[
+{id:"vn1",ab:"Vln I",r:[70,190],a:[180,135],in:"msk",n:"13",nm:["First violins","Violines primeros"],d:["The highest strings and usually the main melody. The concertmaster sits at the front, nearest the conductor.","Las cuerdas más agudas y casi siempre la melodía principal. El concertino se sienta delante, junto al director."],t:["Watch them in the Shostakovich Largo, where the violins split into three groups instead of two.","Fíjate en ellos en el Largo de Shostakóvich, donde los violines se dividen en tres grupos en lugar de dos."]},
+{id:"vn2",ab:"Vln II",r:[70,190],a:[135,90],in:"msk",n:"15",nm:["Second violins","Violines segundos"],d:["The same instrument as the first violins, with a different part: harmony, inner lines and rhythm.","El mismo instrumento que los primeros, con otra parte: armonía, voces interiores y ritmo."],t:["In the Figaro overture they race along with the firsts from the very first second.","En la obertura de Fígaro corren junto a los primeros desde el primer segundo."]},
+{id:"va",ab:"Violas",r:[70,190],a:[90,50],in:"msk",n:"8",nm:["Violas (that’s me)","Violas (aquí estoy yo)"],d:["A little larger than a violin and a fifth lower: a darker, warmer voice. The violas fill the middle of the harmony.","Algo más grande que el violín y una quinta más grave: una voz más oscura y cálida. Las violas rellenan el centro de la armonía."],t:["In the Schubert, listen under the famous cello melody: the violas and clarinets play the off-beat rhythm that rocks it along.","En el Schubert, escucha bajo la famosa melodía de los violonchelos: violas y clarinetes tocan el ritmo a contratiempo que la mece."]},
+{id:"vc",ab:"Cellos",r:[70,190],a:[50,0],in:"msk",n:"12",nm:["Cellos","Violonchelos"],d:["Played sitting, held between the knees. The range of a human voice, from bass to tenor.","Se tocan sentados, entre las rodillas. Tienen el registro de la voz humana, de bajo a tenor."],t:["They open the Schubert, almost in a whisper, with the basses, and then sing its best-known tune.","Abren el Schubert casi en un susurro, con los contrabajos, y después cantan su melodía más conocida."]},
+{id:"cb",ab:"Basses",r:[190,290],a:[50,20],in:"msk",n:"6",nm:["Double basses","Contrabajos"],d:["The largest and lowest strings, played standing or on a tall stool. The floor of the orchestra’s sound.","Las cuerdas más grandes y graves; se tocan de pie o en un taburete alto. El suelo del sonido de la orquesta."],t:["The first notes of the Schubert come from them and the cellos, deep in the dark.","Las primeras notas del Schubert salen de ellos y de los chelos, en la oscuridad."]},
+{id:"hp",ab:"Harp",r:[190,290],a:[20,0],in:"k",n:"1",nm:["Harp","Arpa"],d:["47 strings and 7 pedals that change the key. Gentle, but cuts through the orchestra.","47 cuerdas y 7 pedales que cambian la tonalidad. Suave, pero se oye a través de la orquesta."],t:["Only in the Shostakovich: listen for it in the Largo and in the quiet passage of the finale.","Solo en el Shostakóvich: búscala en el Largo y en el pasaje tranquilo del final."]},
+{id:"fl",ab:"Flutes",r:[190,240],a:[125,90],in:"msk",n:"2–3",nm:["Flutes & piccolo","Flautas y flautín"],d:["The highest woodwinds, played sideways, with no reed. The piccolo is the tiny, highest member of the family.","Las maderas más agudas, se tocan de lado y sin caña. El flautín es la más pequeña y aguda de la familia."],t:["End of the Shostakovich first movement: a flute and a horn play the same theme, one after the other.","Final del primer movimiento de Shostakóvich: una flauta y una trompa tocan el mismo tema, una tras otra."]},
+{id:"ob",ab:"Oboes",r:[190,240],a:[90,55],in:"msk",n:"2",nm:["Oboes","Oboes"],d:["A double reed gives a focused, slightly nasal tone. The oboe plays the A that the whole orchestra tunes to.","Una doble caña da un sonido concentrado y algo nasal. El oboe da el La con el que afina toda la orquesta."],t:["Before each half, listen to the oboe’s A and the whole orchestra joining it.","Antes de cada parte, escucha el La del oboe y a toda la orquesta uniéndose."]},
+{id:"cl",ab:"Clarinets",r:[240,290],a:[125,90],in:"msk",n:"2–3",nm:["Clarinets","Clarinetes"],d:["A single reed and a smooth, round tone. Shostakovich also uses the small, shrill E-flat clarinet.","Una sola caña y un sonido suave y redondo. Shostakóvich usa también el pequeño y chillón clarinete en Mi bemol."],t:["Second movement of the Schubert: a solo clarinet starts the sad second theme, then the oboe takes it.","Segundo movimiento del Schubert: un clarinete solo empieza el segundo tema, triste; luego lo toma el oboe."]},
+{id:"bsn",ab:"Bassoons",r:[240,290],a:[90,55],in:"msk",n:"2–3",nm:["Bassoons","Fagotes"],d:["The bass of the woodwinds: a long folded tube with a double reed. Can be noble or comic.","El bajo de las maderas: un tubo largo y doblado con doble caña. Puede sonar noble o cómico."],t:["They scurry along with the strings in the whispering start of the Figaro overture.","Corretean con las cuerdas en el arranque susurrado de la obertura de Fígaro."]},
+{id:"hn",ab:"Horns",r:[190,290],a:[158,125],in:"msk",n:"4",nm:["French horns","Trompas"],d:["Coiled brass with the bell facing backwards. Warm, round and heroic.","Metal enrollado con la campana hacia atrás. Cálido, redondo y heroico."],t:["They blaze in the Shostakovich finale, and duet softly with the flute at the end of its first movement.","Brillan en el final de Shostakóvich y dialogan suavemente con la flauta al acabar el primer movimiento."]},
+{id:"tpt",ab:"Trumpets",r:[290,385],a:[125,88],in:"msk",n:"2–3",nm:["Trumpets","Trompetas"],d:["The highest brass: bright, brilliant, ceremonial.","El metal más agudo: brillante y ceremonioso."],t:["With the trombones, they launch the march that opens the Shostakovich finale.","Con los trombones, lanzan la marcha que abre el final de Shostakóvich."]},
+{id:"tbn",ab:"Trombones",r:[290,385],a:[88,52],in:"sk",n:"3",nm:["Trombones","Trombones"],d:["Brass with a slide instead of valves. Powerful, solemn, sometimes menacing.","Metal con vara en lugar de pistones. Potente, solemne, a veces amenazante."],t:["They join for the Schubert, playing softly in its darkest moments.","Se suman en el Schubert y tocan suave en sus momentos más oscuros."]},
+{id:"tuba",ab:"Tuba",r:[290,385],a:[52,30],in:"k",n:"1",nm:["Tuba","Tuba"],d:["The lowest brass: the foundation under the trombones.","El metal más grave: los cimientos bajo los trombones."],t:["Only in the Shostakovich.","Solo en el Shostakóvich."]},
+{id:"perc",ab:"Percussion",r:[290,385],a:[180,125],in:"msk",n:"5",nm:["Timpani & percussion","Timbales y percusión"],d:["Timpani are tuned kettle drums. Shostakovich adds snare drum, bass drum, cymbals, tam-tam, xylophone and more.","Los timbales son tambores afinados. Shostakóvich añade caja, bombo, platillos, tam-tam, xilófono y más."],t:["Mozart and Schubert use only timpani. The Shostakovich finale ends with timpani and bass drum pounding.","Mozart y Schubert solo usan timbales. El final de Shostakóvich acaba con timbales y bombo golpeando."]},
+{id:"keys",ab:"Keys",r:[190,290],a:[180,158],in:"k",n:"1",nm:["Piano & celesta","Piano y celesta"],d:["One player switches between piano and celesta, a keyboard that sounds like a music box.","Un músico alterna entre piano y celesta, un teclado que suena como una caja de música."],t:["The first movement of the Shostakovich ends with the celesta’s rising scale, fading into silence.","El primer movimiento de Shostakóvich termina con una escala ascendente de la celesta que se apaga."]}
+];
+/* ---------- program: [level, en, es] ---------- */
+const P=[
+{id:"m",comp:"Wolfgang Amadeus Mozart (1756–1791)",ti:["Overture to The Marriage of Figaro","Obertura de Las bodas de Fígaro"],pm:["1786 · about 4 minutes","1786 · unos 4 minutos"],
+intro:[[0,"A fizzing four-minute curtain-raiser for one of the most loved [[buffa|comic operas]] ever written. The whole story happens in a single ‘crazy day’ in a count’s castle near Seville.","Un arranque chispeante de cuatro minutos para una de las [[buffa|óperas cómicas]] más queridas. Toda la historia ocurre en un único ‘día de locos’ en el castillo de un conde cerca de Sevilla."],
+[1,"The source was a play by Beaumarchais that was banned for a while because it mocked the aristocracy. Mozart’s librettist, Lorenzo Da Ponte, removed the political speeches to get the Emperor’s approval.","La fuente fue una obra de Beaumarchais que estuvo prohibida un tiempo por burlarse de la aristocracia. El libretista de Mozart, Lorenzo Da Ponte, quitó los discursos políticos para obtener el permiso del emperador."]],
+facts:[[0,"Mozart finished the overture only a day or two before the premiere at Vienna’s Burgtheater on 1 May 1786. He conducted from the keyboard.","Mozart terminó la obertura solo uno o dos días antes del estreno en el Burgtheater de Viena, el 1 de mayo de 1786. Dirigió desde el teclado."],
+[1,"The first audience demanded encores of five numbers; at the next performance, seven.","El público del estreno pidió que se repitieran cinco números; en la siguiente función, siete."],
+[2,"None of the overture’s tunes appear in the opera itself. It is also in [[sonata|sonata form]] with no development section: Mozart just presents his themes and brings them back.","Ninguna melodía de la obertura aparece en la ópera. Además está en [[sonata|forma sonata]] sin desarrollo: Mozart presenta sus temas y los repite."]],
+mv:[{n:["Presto","Presto"],d:"4",l:[[0,"The start: strings and bassoons whisper at top speed, like gossip running through the castle.","El inicio: cuerdas y fagotes susurran a toda velocidad, como un chisme que recorre el castillo."],[0,"Then a sudden [[tutti|full orchestra]] explosion. That contrast of whisper and shout comes back again and again.","Luego, de repente, explota la [[tutti|orquesta entera]]. Ese contraste entre susurro y grito vuelve una y otra vez."],[1,"Listen for the long crescendo near the end, as the music builds and builds before the final chords.","Escucha el largo crescendo cerca del final, que crece y crece antes de los acordes finales."]]}]},
+{id:"s",comp:"Franz Schubert (1797–1828)",ti:["Symphony No. 8 in B minor, “Unfinished”","Sinfonía n.º 8 en si menor, “Incompleta”"],pm:["1822 · 2 movements · about 25 minutes","1822 · 2 movimientos · unos 25 minutos"],
+intro:[[0,"Schubert wrote two movements of this [[symphony|symphony]] at 25, then stopped. Nobody knows exactly why. He never heard it played.","Schubert escribió dos movimientos de esta [[symphony|sinfonía]] con 25 años y se detuvo. Nadie sabe exactamente por qué. Nunca la oyó tocar."],
+[1,"He gave the score to his friend Anselm Hüttenbrenner, who kept it for more than 40 years. The conductor Johann Herbeck finally premiered it in Vienna on 17 December 1865, 37 years after Schubert died at 31.","Dio la partitura a su amigo Anselm Hüttenbrenner, que la guardó más de 40 años. El director Johann Herbeck la estrenó por fin en Viena el 17 de diciembre de 1865, 37 años después de que Schubert muriera con 31."]],
+facts:[[0,"It begins unlike any symphony before it: not with a fanfare, but with a quiet, dark murmur in the cellos and basses.","Empieza como ninguna sinfonía anterior: no con una fanfarria, sino con un murmullo oscuro y suave de chelos y contrabajos."],
+[1,"At the 1865 premiere, Herbeck added the lively finale of Schubert’s Third Symphony so the concert would end with a bang.","En el estreno de 1865, Herbeck añadió el final animado de la Tercera Sinfonía de Schubert para que el concierto acabara con fuerza."],
+[2,"Schubert sketched a third movement, a [[scherzo|scherzo]], and even orchestrated its first page. Both finished movements are in triple time, which may be one reason he did not continue.","Schubert esbozó un tercer movimiento, un [[scherzo|scherzo]], y llegó a orquestar su primera página. Los dos movimientos terminados son ternarios, quizá una razón por la que no siguió."]],
+mv:[{n:["I. Allegro moderato","I. Allegro moderato"],d:"14",l:[[0,"The opening: cellos and basses alone, almost in a whisper. Then the violins start a nervous shimmer and the oboe and clarinet sing a lonely tune.","El comienzo: chelos y contrabajos solos, casi en un susurro. Después los violines empiezan un temblor nervioso y oboe y clarinete cantan una melodía solitaria."],[0,"Next comes one of the most famous melodies ever written, sung by the cellos. Underneath, the violas (me!) and clarinets rock it with an off-beat rhythm.","Llega una de las melodías más famosas jamás escritas, cantada por los chelos. Debajo, las violas (¡yo!) y los clarinetes la mecen con un ritmo a contratiempo."],[1,"Listen for sudden silences, then loud crashing chords: Schubert loves to break the calm without warning.","Escucha los silencios repentinos y luego los acordes fuertes: a Schubert le encanta romper la calma sin avisar."]]},
+{n:["II. Andante con moto","II. Andante con moto"],d:"11",l:[[0,"A calmer, brighter world after the darkness of the first movement. The tempo is [[andante|walking pace]].","Un mundo más tranquilo y luminoso tras la oscuridad del primero. El tempo es [[andante|a paso de caminar]]."],[1,"A solo clarinet begins the sad second theme, then a solo oboe continues it.","Un clarinete solo empieza el triste segundo tema y un oboe solo lo continúa."],[2,"The symphony ends softly, in E major, not in its home key of B minor. It sounds complete, and also a little like a question.","La sinfonía acaba suave, en mi mayor, no en su tonalidad de si menor. Suena completa y, a la vez, un poco como una pregunta."]]}]},
+{inter:true},
+{id:"k",comp:"Dmitri Shostakovich (1906–1975)",ti:["Symphony No. 5 in D minor, Op. 47","Sinfonía n.º 5 en re menor, op. 47"],pm:["1937 · 4 movements · about 45 minutes","1937 · 4 movimientos · unos 45 minutos"],
+intro:[[0,"Written when Shostakovich’s life was in danger. In 1936 Stalin walked out of his opera Lady Macbeth of Mtsensk, and Pravda attacked it as ‘muddle instead of music’. Friends and colleagues were being arrested.","Escrita cuando la vida de Shostakóvich corría peligro. En 1936 Stalin abandonó su ópera Lady Macbeth de Mtsensk y el Pravda la atacó como ‘caos en lugar de música’. Amigos y colegas estaban siendo detenidos."],
+[0,"He withdrew his daring Fourth Symphony and wrote this one between April and July 1937. It saved his career.","Retiró su atrevida Cuarta Sinfonía y escribió esta entre abril y julio de 1937. Salvó su carrera."],
+[1,"At the Leningrad premiere on 21 November 1937, the ovation lasted a very long time, by some accounts an hour, and people wept during the slow movement. Officials hailed it as ‘a Soviet artist’s creative response to just criticism’, a subtitle often linked to it.","En el estreno de Leningrado, el 21 de noviembre de 1937, la ovación duró muchísimo, según algunos una hora, y hubo gente que lloró en el movimiento lento. Las autoridades la celebraron como ‘la respuesta creativa de un artista soviético a una crítica justa’."]],
+facts:[[0,"The big question: is the loud, triumphant ending sincere, or forced rejoicing under threat? Musicians still argue. Decide for yourself tonight.","La gran pregunta: ¿el final triunfal y ruidoso es sincero, o una alegría forzada bajo amenaza? Los músicos aún lo discuten. Decide tú esta noche."],
+[1,"The slow third movement uses no brass at all. Shostakovich wrote it in about three days.","El tercer movimiento, lento, no usa ningún metal. Shostakóvich lo escribió en unos tres días."],
+[2,"The finale quotes his own song ‘Rebirth’ (Op. 46), on a Pushkin poem about a painting restored after being defaced. Some writers also hear a hidden quote from Carmen’s Habanera in the first movement: an attractive theory, not a proven one.","El final cita su propia canción ‘Renacimiento’ (op. 46), sobre un poema de Pushkin acerca de un cuadro restaurado tras ser emborronado. Hay quien oye además una cita oculta de la Habanera de Carmen en el primer movimiento: una teoría atractiva, no probada."]],
+mv:[{n:["I. Moderato","I. Moderato"],d:"16",l:[[0,"A jagged, leaping opening in the low strings, copied by the violins in [[canon|canon]]. Then the violins sing a long, lonely [[theme|theme]].","Un comienzo abrupto y a saltos en las cuerdas graves, imitado por los violines en [[canon|canon]]. Luego los violines cantan un [[theme|tema]] largo y solitario."],[0,"Listen for the moment the piano starts hammering low notes: the music turns into a brutal march with snare drum and brass.","Escucha cuando el piano empieza a martillear notas graves: la música se convierte en una marcha brutal con caja y metales."],[1,"The ending: flute and horn share a theme, a solo violin, and the [[celesta|celesta]] climbing up into silence.","El final: flauta y trompa comparten un tema, un violín solo y la [[celesta|celesta]] subiendo hasta el silencio."]]},
+{n:["II. Allegretto","II. Allegretto"],d:"5",l:[[0,"A heavy, lumbering [[landler|country dance]] with a sarcastic grin. It is the closest thing to a joke in the symphony.","Una [[landler|danza campesina]] pesada y torpe, con una sonrisa sarcástica. Es lo más parecido a una broma en toda la sinfonía."],[1,"Listen for the shrill little E-flat clarinet, a cheeky solo violin, and the harp in the middle section.","Escucha el pequeño y chillón clarinete en Mi bemol, un violín solo descarado y el arpa en la sección central."],[2,"The style owes a lot to Mahler’s ironic scherzos, a composer Shostakovich admired deeply.","El estilo debe mucho a los scherzos irónicos de Mahler, compositor al que Shostakóvich admiraba profundamente."]]},
+{n:["III. Largo","III. Largo"],d:"14",l:[[0,"The emotional heart of the evening. No brass, very slow, very quiet at times. This is where the 1937 audience wept.","El corazón emocional de la noche. Sin metales, muy lento, a veces muy suave. Aquí lloró el público de 1937."],[1,"The violins split into three groups, and violas and cellos into two each ([[divisi|divisi]]): a thick, warm string sound.","Los violines se dividen en tres grupos, y violas y chelos en dos cada uno ([[divisi|divisi]]): un sonido de cuerda denso y cálido."],[1,"Listen for lonely woodwind solos: oboe, clarinet, flute, over harp and celesta.","Escucha los solos solitarios de las maderas: oboe, clarinete, flauta, sobre arpa y celesta."],[2,"At the climax the cellos and basses take the melody while the violins play a frantic [[tremolo|tremolo]].","En el clímax chelos y contrabajos toman la melodía mientras los violines tocan un [[tremolo|trémolo]] frenético."]]},
+{n:["IV. Allegro non troppo","IV. Allegro non troppo"],d:"11",l:[[0,"Timpani roll, and trumpets and trombones fire off an aggressive march. The brass that was missing from the Largo now dominates.","Redoble de timbales, y trompetas y trombones lanzan una marcha agresiva. Los metales que faltaban en el Largo ahora lo dominan todo."],[1,"Before the end, a quiet, mysterious passage with harp: it quotes his song ‘Rebirth’.","Antes del final, un pasaje tranquilo y misterioso con arpa: cita su canción ‘Renacimiento’."],[0,"The [[coda|coda]]: D major at last, with the violins repeating the same high note over and over under pounding timpani and bass drum. Triumph or forced joy?","La [[coda|coda]]: por fin re mayor, con los violines repitiendo la misma nota aguda una y otra vez bajo timbales y bombo. ¿Triunfo o alegría forzada?"],[2,"Conductors disagree on the coda’s tempo: very slow and grinding, or fast and blazing. Each choice changes the meaning.","Los directores no se ponen de acuerdo en el tempo de la coda: muy lento y pesado, o rápido y brillante. Cada opción cambia el sentido."]]}]}
+];
+/* ---------- tracker steps ---------- */
+const T=[
+{w:["Before it starts","Antes de empezar"],h:["Settle in","Acomódate"],c:3,d:"",l:[[0,"Keep this page open, switch your phone to silent or Do Not Disturb, and dim the screen. The tracker follows the concert by itself. If the signal drops, it keeps the last step and you can move it by hand. Find me on the stage tab: violas, on the right side, third stand.","Deja esta página abierta, pon el teléfono en silencio o No molestar y baja el brillo. El seguimiento avanza solo con el concierto. Si se pierde la señal, mantiene el último paso y puedes moverlo a mano. Búscame en la pestaña del escenario: violas, a la derecha, tercer atril."]]},
+{w:["Before it starts","Antes de empezar"],h:["The tuning","La afinación"],c:1,d:"",l:[[0,"The [[concertmaster|concertmaster]] walks on: clap. The oboe plays an A and everyone tunes to it.","Sale el [[concertmaster|concertino]]: aplaude. El oboe da un La y todos afinan con él."]]},
+{w:["Before it starts","Antes de empezar"],h:["The conductor walks on","Sale el director"],c:1,d:"",l:[[0,"Clap, then silence. The music starts when the baton goes up.","Aplaude y luego silencio. La música empieza cuando sube la batuta."]]},
+{p:0,m:0,c:2},
+{p:1,m:0,c:0},{p:1,m:1,c:2},
+{w:["Intermission","Descanso"],h:["Intermission","Descanso"],c:3,d:"",l:[[0,"Stretch, chat, and read about the Shostakovich in the Program tab. It is the big one.","Estira las piernas, charla y lee sobre el Shostakóvich en la pestaña Programa. Es la obra grande."]]},
+{w:["After the intermission","Tras el descanso"],h:["Tuning again","Afinación otra vez"],c:1,d:"",l:[[0,"The stage is fuller now: harp, piano and celesta, tuba and lots of percussion join for the Shostakovich.","El escenario está más lleno: para el Shostakóvich se suman arpa, piano y celesta, tuba y mucha percusión."]]},
+{p:3,m:0,c:0},{p:3,m:1,c:0},{p:3,m:2,c:0},{p:3,m:3,c:2},
+{w:["The end","El final"],h:["Bows","Saludos"],c:1,d:"",l:[[0,"Clap as long as you like. Standing up is welcome. Then come and say hi!","Aplaude todo lo que quieras; ponerse en pie es bienvenido. ¡Y luego ven a saludar!"]]}
+];
+const RULES=[
+["Silence and dim your phone","Silencia y atenúa el móvil","Keep this page at low brightness and hold the phone low. No photos or video while the music plays.","Mantén esta página con poco brillo y el móvil bajo. Nada de fotos ni vídeo mientras suena la música."],
+["When to clap","Cuándo aplaudir","When the concertmaster walks on, when the conductor walks on, and at the end of each complete piece.","Cuando sale el concertino, cuando sale el director y al final de cada obra completa."],
+["Not between movements","Entre movimientos, no","The Schubert has 2 movements and the Shostakovich has 4. Wait until the conductor lowers the arms and turns around. If unsure, wait for others.","El Schubert tiene 2 movimientos y el Shostakóvich 4. Espera a que el director baje los brazos y se dé la vuelta. Si dudas, espera a los demás."],
+["Fun fact on clapping","Curiosidad sobre aplaudir","In Mozart’s time, people clapped, chatted and even demanded encores in the middle of a piece. Silence between movements is a 20th-century habit.","En tiempos de Mozart se aplaudía, se charlaba e incluso se pedían bises en mitad de una obra. El silencio entre movimientos es una costumbre del siglo XX."],
+["Coughs and candy","Toses y caramelos","Save coughs for the pauses between movements. Unwrap sweets before the music starts.","Guarda las toses para las pausas entre movimientos. Desenvuelve los caramelos antes de que empiece la música."],
+["Bravo!","¡Bravo!","At the end, cheering and standing up are part of the fun.","Al final, gritar ‘bravo’ y ponerse en pie forma parte de la fiesta."]
+];
+const JNOTE=[
+["Thank you, folks, for showing up tonight. It truly means a lot to feel your energy from the stage. I hope this is a chance for you to (re)connect with a different kind of live music, full of power and emotion.","Gracias, amigos, por venir esta noche. De verdad significa mucho sentir vuestra energía desde el escenario. Ojalá sea una oportunidad para (re)conectar con otro tipo de música en directo, llena de fuerza y de emoción."],
+["If this is your first symphony orchestra concert, just embrace the experience and let your mind flow with the music. I always find it very entertaining to picture what situation the music is evoking in my mind.","Si es vuestro primer concierto de orquesta sinfónica, simplemente disfrutad de la experiencia y dejad que vuestra mente fluya con la música. A mí siempre me resulta muy entretenido imaginar qué situación me evoca la música."],
+["Please use this program to navigate the pieces and enrich your experience with curiosities and facts. I would highlight two moments to listen for:","Usad este programa para navegar por las obras y enriquecer la experiencia con curiosidades y datos. Yo destacaría dos momentos para escuchar:"],
+["•The opening of Schubert’s symphony, first movement|Just hold your breath while the cellos play one of the most breathtaking opening melodies in classical music.","•El comienzo del primer movimiento de la sinfonía de Schubert|Contened la respiración mientras los chelos tocan una de las melodías iniciales más sobrecogedoras de la música clásica."],
+["•The ending of Shostakovich’s symphony, fourth movement|While composing this symphony, Shostakovich was under pressure from the artistic demands of Stalin’s Communist Party to glorify communism in his work. Is this epic finale a true celebration of communist triumph, or a hidden parody that criticizes it? I want to hear your thoughts.","•El final del cuarto movimiento de la sinfonía de Shostakóvich|Mientras componía esta sinfonía, Shostakóvich estaba bajo la presión de las exigencias artísticas del Partido Comunista de Stalin para ensalzar el comunismo en su obra. ¿Es este final épico una verdadera celebración del triunfo comunista, o una parodia que lo critica en secreto? Quiero saber qué pensáis."],
+["I hope you have a warm evening, and I look forward to seeing you at future concerts.","Espero que paséis una velada muy agradable, y ojalá os vea en futuros conciertos."]
+];
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("cc_"+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem("cc_"+k,v)}catch(e){}}};
+const openP=new Set();let lang=store.get("lang","en"), lvl=+store.get("lvl","2"), step=+store.get("step","0"), sel=null, filt="all";
+const L=()=>lang==="es"?1:0;
+const u=k=>UI[k][L()];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rich=s=>esc(s).replace(/\[\[(\w+)\|([^\]]+)\]\]/g,(m,k,t)=>`<button class="g" data-g="${k}">${t}</button>`);
+const pick=a=>a.filter(x=>x[0]<=lvl).map(x=>x[1+L()]);
+const $=id=>document.getElementById(id);
+
+/* ---------- stage map ---------- */
+const FAM={vn1:"str",vn2:"str",va:"str",vc:"str",cb:"str",hp:"str",fl:"ww",ob:"ww",cl:"ww",bsn:"ww",hn:"br",tpt:"br",tbn:"br",tuba:"br",perc:"pc",timp:"pc",keys:"pc"};
+S.find(s=>s.id==="perc").n="4";
+S.find(s=>s.id==="perc").nm=["Percussion","Percusión"];
+S.find(s=>s.id==="perc").d=["Snare drum, bass drum, cymbals, tam-tam, xylophone and glockenspiel: rhythm, punctuation and sparkle.","Caja, bombo, platillos, tam-tam, xilófono y glockenspiel: ritmo, acentos y brillo."];
+S.find(s=>s.id==="perc").t=["Only in the Shostakovich. The finale’s last bars are a wall of drums and cymbals.","Solo en el Shostakóvich. Los últimos compases del final son un muro de tambores y platillos."];
+S.find(s=>s.id==="perc").in="k";
+S.push({id:"timp",in:"msk",n:"1",nm:["Timpani","Timbales"],d:["Large copper kettle drums, tuned to specific notes with pedals. The heartbeat of the orchestra since Mozart’s day.","Grandes calderos de cobre afinados con pedales. El latido de la orquesta desde la época de Mozart."],t:["They are in all three pieces; in the Shostakovich finale they pound out the last notes.","Tocan en las tres obras; en el final de Shostakóvich martillean las últimas notas."]});
+const GEO={vn1:[92,212,180,136],vn2:[92,212,136,90],va:[92,212,90,50],vc:[92,212,50,0],
+ fl:[222,272,126,90],ob:[222,272,90,54],cl:[276,326,126,90],bsn:[276,326,90,54],cb:[222,326,54,26],hp:[222,326,26,0],
+ perc:[336,420,180,152],timp:[336,420,152,126],tpt:[336,420,126,100],tbn:[336,420,100,76],tuba:[336,420,76,56],hn:[336,420,56,26],keys:[336,420,26,0]};
+const LAB={vn1:["Violins I","Violines I","Vln I"],vn2:["Violins II","Violines II","Vln II"],va:["Violas","Violas","Violas"],vc:["Cellos","Chelos","Cellos"],cb:["Basses","Contrabajos","Basses"],hp:["Harp","Arpa","Harp"],fl:["Flutes","Flautas","Fl"],ob:["Oboes","Oboes","Ob"],cl:["Clarinets","Clarinetes","Cl"],bsn:["Bassoons","Fagotes","Bsn"],hn:["Horns","Trompas","Horns"],tpt:["Trumpets","Trompetas","Tpt"],tbn:["Trombones","Trombones","Tbn"],tuba:["Tuba","Tuba","Tuba"],perc:["Percussion","Percusión","Perc"],timp:["Timpani","Timbales","Timp"],keys:["Keys","Teclas","Keys"]};
+/* sub-instruments: [en, es, low MIDI, high MIDI, note en, note es] */
+const SUB={
+vn1:[["Violin","Violín",55,103,"Four strings tuned G-D-A-E. Its upper notes carry over the whole orchestra.","Cuatro cuerdas afinadas Sol-Re-La-Mi. Sus notas agudas se oyen por encima de toda la orquesta."]],
+vn2:[["Violin","Violín",55,103,"The same violin as the firsts, usually playing lower or inner lines.","El mismo violín que los primeros, normalmente con líneas más graves o interiores."]],
+va:[["Viola","Viola",48,88,"Strings tuned C-G-D-A, a fifth below the violin. Reads the alto clef, which almost no one else uses.","Cuerdas afinadas Do-Sol-Re-La, una quinta por debajo del violín. Lee en clave de do en tercera, que casi nadie más usa."]],
+vc:[["Cello","Violonchelo",36,81,"Tuned an octave below the viola. It can be a bass line or the warmest solo voice.","Afinado una octava por debajo de la viola. Puede ser línea de bajo o la voz solista más cálida."]],
+cb:[["Double bass","Contrabajo",28,67,"Sounds an octave lower than written. Gives the orchestra its floor.","Suena una octava más grave de lo escrito. Da a la orquesta su suelo."]],
+hp:[["Harp","Arpa",23,104,"Seven pedals retune all strings of one note name at once.","Siete pedales reafinan a la vez todas las cuerdas de una misma nota."]],
+fl:[["Flute","Flauta",60,96,"Silver tube, no reed: a pure, airy tone.","Tubo de metal sin caña: un sonido puro y aéreo."],["Piccolo","Flautín",74,108,"Half the size, an octave higher: the highest sound on stage.","La mitad de tamaño, una octava más aguda: el sonido más alto del escenario."]],
+ob:[["Oboe","Oboe",58,93,"Double reed, piercing and expressive. Gives the tuning A.","Doble caña, penetrante y expresivo. Da el La de afinación."]],
+cl:[["Clarinet","Clarinete",50,94,"Single reed with a huge range, from dark and hollow to brilliant.","Una sola caña y un registro enorme, de oscuro y hueco a brillante."],["E-flat clarinet","Clarinete en Mi bemol",55,91,"A small, sharp-voiced clarinet. Shostakovich uses it for his sarcastic solos.","Un clarinete pequeño de voz afilada. Shostakóvich lo usa para sus solos sarcásticos."]],
+bsn:[["Bassoon","Fagot",34,75,"Double reed, about 2.5 m of folded tube. Noble or comic.","Doble caña y unos 2,5 m de tubo doblado. Noble o cómico."],["Contrabassoon","Contrafagot",22,53,"An octave lower still; Shostakovich’s score calls for one.","Una octava aún más grave; la partitura de Shostakóvich lo incluye."]],
+hn:[["French horn","Trompa",35,77,"About 3.7 m of coiled tubing; the player’s hand in the bell shapes the tone.","Unos 3,7 m de tubo enrollado; la mano en la campana moldea el sonido."]],
+tpt:[["Trumpet","Trompeta",54,86,"Bright and direct, the sound of fanfares.","Brillante y directa: el sonido de las fanfarrias."]],
+tbn:[["Trombone","Trombón",40,77,"A slide changes the length of the tube, so it can glide between notes.","La vara cambia la longitud del tubo, así que puede deslizarse entre notas."]],
+tuba:[["Tuba","Tuba",26,65,"The bass of the brass: deep, round, surprisingly agile.","El bajo de los metales: profundo, redondo y sorprendentemente ágil."]],
+timp:[["Timpani","Timbales",38,60,"Each drum is tuned to one note; pedals change it mid-piece.","Cada timbal se afina a una nota; los pedales la cambian durante la obra."]],
+perc:[["Snare & bass drum","Caja y bombo",null,null,"Snare: crisp military rolls. Bass drum: the deepest thud on stage.","Caja: redobles militares secos. Bombo: el golpe más grave del escenario."],["Cymbals & tam-tam","Platillos y tam-tam",null,null,"Crashes and the shimmering roar of a large gong.","Choques de platillos y el rugido vibrante de un gran gong."],["Xylophone","Xilófono",65,108,"Wooden bars struck with hard mallets: dry and bright.","Láminas de madera golpeadas con mazas duras: seco y brillante."],["Glockenspiel","Glockenspiel",79,108,"Metal bars: a bell-like sparkle.","Láminas de metal: un brillo de campanas."]],
+keys:[["Piano","Piano",21,108,"Used as an orchestral colour; in the Shostakovich it hammers low notes in the first movement.","Usado como color orquestal; en el Shostakóvich martillea notas graves en el primer movimiento."],["Celesta","Celesta",60,108,"Hammers strike metal plates: a music-box twinkle.","Macillos que golpean placas de metal: el brillo de una caja de música."]]
+};
+let fam="all",subI=0,hovId=null;
+const CX=450,CY=468;
+const pt=(r,a)=>[(CX+r*Math.cos(a*Math.PI/180)).toFixed(1),(CY-r*Math.sin(a*Math.PI/180)).toFixed(1)];
+function arc(r0,r1,a0,a1){a0-=.7;a1+=.7;const p1=pt(r1,a0),p2=pt(r1,a1),p3=pt(r0,a1),p4=pt(r0,a0);return `M${p1}A${r1} ${r1} 0 0 1 ${p2}L${p3}A${r0} ${r0} 0 0 0 ${p4}Z`}
+const famC=f=>`var(--${f})`;
+const isOn=s=>(fam==="all"||FAM[s.id]===fam)&&(filt==="all"||s.in.includes(filt));
+function drawMap(){
+  const W=$("map").clientWidth||800,sc=W/900,short=sc<.62,fs=Math.max(20,Math.min(30,12/sc));
+  let h=[230,440,470].map(r=>`<path class="guide" d="M${CX-r} ${CY}A${r} ${r} 0 0 1 ${CX+r} ${CY}"/>`).join("");
+  h+=S.map(s=>{const g=GEO[s.id];const m=pt((g[0]+g[1])/2,(g[2]+g[3])/2);
+    return `<g class="w${isOn(s)?"":" off"}${sel===s.id?" sel":""}" style="--c:${famC(FAM[s.id])};--fs:${fs}px" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.nm[L()])}"><path d="${arc(...g)}"/><text x="${m[0]}" y="${m[1]}">${esc(LAB[s.id][short?2:L()])}</text></g>`}).join("");
+  const me=pt(188,76);
+  h+=`<g class="me" pointer-events="none"><circle class="ring" cx="${me[0]}" cy="${me[1]}" r="9"/><circle cx="${me[0]}" cy="${me[1]}" r="8"/></g>`;
+  h+=`<g class="pod"><circle cx="${CX}" cy="${CY}" r="58" stroke-dasharray="3 5" opacity=".5"/><circle cx="${CX}" cy="${CY}" r="34"/><circle cx="${CX}" cy="${CY}" r="4" style="fill:var(--ink);stroke:none"/></g>`;
+  h+=`<text x="${CX}" y="${CY+66}" style="fill:var(--ink-subtle);font-family:var(--serif);font-variant:small-caps" font-size="${Math.max(15,13/sc)}" letter-spacing="3" text-anchor="middle">${esc(u("cond").toLowerCase())}</text>`;
+  $("map").innerHTML=h;
+  const names={m:"Mozart",s:"Schubert",k:lang==="es"?"Shostakóvich":"Shostakovich"};
+  $("pieces2").innerHTML=`<span>${esc(u("who"))}:</span>`+[["all",u("fAll")],["m",names.m],["s",names.s],["k",names.k]].map(f=>`<button data-f="${f[0]}" aria-pressed="${filt===f[0]}">${esc(f[1])}</button>`).join("");
+  $("fbar").innerHTML=[["all",u("fAll")],["str",u("str")],["ww",u("ww")],["br",u("br")],["pc",u("pc")]].map(f=>`<button data-fam="${f[0]}" aria-pressed="${fam===f[0]}">${f[0]==="all"?"":`<span class="mk ${f[0]}"></span>`}${esc(f[1])}</button>`).join("");
+  drawDrawer();
+}
+function pitchBar(lo,hi){
+  if(lo===null)return `<div class="pr"><div class="lb">${esc(u("range"))}</div><div class="un"></div><div class="ax"><span style="left:50%">${esc(u("unp"))}</span></div></div>`;
+  const P=n=>((n-21)/(108-21)*100).toFixed(1);
+  return `<div class="pr"><div class="lb">${esc(u("range"))}</div><div class="tr"><div class="fill" style="left:${P(lo)}%;width:${P(hi)-P(lo)}%"></div><div class="tk" style="left:${P(60)}%"></div></div><div class="ax"><span style="left:4%">${esc(u("low"))}</span><span style="left:${P(60)}%">${esc(u("midC"))}</span><span style="left:96%">${esc(u("high"))}</span></div></div>`;
+}
+function drawDrawer(){
+  const s=S.find(x=>x.id===sel),d=$("drw");
+  d.classList.toggle("open",!!s);d.setAttribute("aria-hidden",!s);
+  if(!s)return;
+  const f=FAM[s.id],subs=SUB[s.id];subI=Math.min(subI,subs.length-1);const sb=subs[subI];
+  const names={m:"Mozart",s:"Schubert",k:lang==="es"?"Shostakóvich":"Shostakovich"};
+  d.style.setProperty("--c",famC(f));
+  $("drwB").innerHTML=`<span class="badge"><i style="background:${famC(f)}"></i>${esc(u(f))}</span><h3>${esc(s.nm[L()])}</h3>
+  <p class="n">${esc(s.n)} ${esc(u("players"))} · ${esc(u("plays"))}: ${esc(s.in.split("").map(c=>names[c]).join(" · "))}</p>
+  ${subs.length>1?`<div class="subs">${subs.map((x,i)=>`<button data-sub="${i}" aria-pressed="${i===subI}">${esc(x[L()])}</button>`).join("")}</div>`:""}
+  ${pitchBar(sb[2],sb[3])}<p>${esc(sb[4+L()])}</p>
+  <h4>${esc(u("role"))}</h4><p>${esc(s.d[L()])}</p>
+  <h4>${esc(u("ton"))}</h4><p>${esc(s.t[L()])}</p>`;
+}
+function hover(id){
+  hovId=id;const svg=$("map"),tip=$("tip");
+  svg.classList.toggle("hov",!!id);
+  svg.querySelectorAll(".w").forEach(g=>g.classList.toggle("lit",g.dataset.s===id));
+  if(!id){tip.style.display="none";return}
+  const s=S.find(x=>x.id===id),g=GEO[id],m=pt((g[0]+g[1])/2,(g[2]+g[3])/2),sc=svg.clientWidth/900;
+  tip.innerHTML=`<b>${esc(s.nm[L()])}</b><span><span class="mk ${FAM[id]}"></span>${esc(u(FAM[id]))} · ${esc(s.n)} ${esc(u("players"))}</span>`;
+  tip.style.left=(m[0]*sc)+"px";tip.style.top=((m[1]-30)*sc)+"px";tip.style.display="block";
+}
+{const svg=$("map");
+ svg.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const g=e.target.closest(".w");if(g&&g.dataset.s!==hovId)hover(g.dataset.s)});
+ svg.addEventListener("pointerleave",()=>hover(null));
+ const mapRO=new ResizeObserver(()=>drawMap());mapRO.observe(svg);}
+
+/* ---------- program ---------- */
+function drawProgram(){
+  $("pieces").innerHTML=P.map(p=>{
+    if(p.inter)return `<div class="inter"><span class="eb">${esc(u("inter"))}</span></div>`;
+    return `<details class="piece" data-p="${p.id}"${openP.has(p.id)?" open":""}><summary><p class="comp eb">${esc(p.comp.split(" (")[0])}<small>${esc(p.comp.split("(")[1].replace(")",""))}</small></p><h3>${esc(p.ti[L()])}</h3><p class="pm">${esc(p.pm[L()])}</p></summary><div class="pb">
+    ${pick(p.intro).map(t=>`<p>${rich(t)}</p>`).join("")}
+    ${pick(p.facts).map(t=>`<p class="fact">${rich(t)}</p>`).join("")}
+    ${p.mv.map(m=>`<details class="mv"><summary><b>${rich(m.n[L()])}</b><i class="ld"></i><span>${m.d}′</span></summary><ul>${pick(m.l).map(t=>`<li>${rich(t)}</li>`).join("")}</ul></details>`).join("")}</div></details>`}).join("");
+  document.querySelectorAll("details.piece").forEach(d=>d.addEventListener("toggle",()=>{d.open?openP.add(d.dataset.p):openP.delete(d.dataset.p)}));
+}
+
+/* ---------- tracker ---------- */
+function stepData(i){
+  const s=T[i];
+  if(s.p===undefined)return {w:s.w[L()],h:s.h[L()],c:s.c,d:"",l:pick(s.l)};
+  const p=P[s.p],m=p.mv[s.m];
+  const name=p.mv.length>1?`${p.ti[L()].split(",")[0].split(" in ")[0].split(" en ")[0]} · ${m.n[L()]}`:p.ti[L()];
+  return {w:p.comp.split(" (")[0],h:name,c:s.c,d:`${m.d}′`,l:pick(m.l)};
+}
+/* P1-01: the tracker is split into card / pager / dots so a live step change can crossfade the card only. */
+function cardHTML(){
+  const s=stepData(step);
+  const clap=s.c===1?`<p class="clap">${esc(u("clapY"))}.</p>`:s.c===2?`<p class="clap">${esc(u("clapY"))} ${lang==="es"?"al terminar":"when it ends"}.</p>`:s.c===3?"":`<p class="clap">${esc(u("clapN"))}.</p>`;
+  return `<p class="where eb"><span>${esc(u("step"))} ${step+1} ${esc(u("of"))} ${T.length} · ${esc(s.w)}</span>${tagHTML()}</p><h3>${rich(s.h)}</h3>${s.d?`<p class="meta">${esc(s.d)}</p>`:""}${clap}<ul>${s.l.map(t=>`<li>${rich(t)}</li>`).join("")}</ul>`;
+}
+let xfTok=0;
+function drawCard(anim){
+  const box=$("card"),html=cardHTML(),tok=++xfTok;
+  if(!anim||RM.matches||!box.firstElementChild){box.classList.remove("xf");box.style.height="";box.innerHTML=`<div class="lay">${html}</div>`;return}
+  box.querySelectorAll(".lay.out").forEach(n=>n.remove());
+  const old=box.lastElementChild,h0=box.offsetHeight;
+  const nw=document.createElement("div");nw.className="lay in";nw.innerHTML=html;box.appendChild(nw);
+  const h1=nw.offsetHeight;
+  box.style.height=h0+"px";box.classList.add("xf");void box.offsetHeight;
+  old.classList.add("out");old.setAttribute("aria-hidden","true");
+  nw.classList.remove("in");box.style.height=h1+"px";
+  setTimeout(()=>{if(tok!==xfTok)return;old.remove();box.classList.remove("xf");box.style.height=""},340);
+}
+function drawPager(){
+  $("pager").innerHTML=`<button id="pv" ${step===0?"disabled":""}>← ${esc(u("prev"))}</button><button id="nx" class="next" ${step===T.length-1?"disabled":""}>${esc(u("next"))} →</button>`;
+}
+function drawDots(){
+  const d=$("dots");d.classList.toggle("off",conn==="offline");
+  d.innerHTML=T.map((_,i)=>`<button data-st="${i}" class="${i===step?"cur":i<step?"done":""}${i===liveStep?" live":""}" aria-label="${esc(u("step"))} ${i+1}${i===liveStep?" · "+esc(u(conn==="offline"?"offline":"live")):""}">${i+1}</button>`).join("");
+}
+function drawTracker(){
+  step=Math.max(0,Math.min(T.length-1,step));store.set("step",step);
+  drawCard(false);drawPager();drawDots();liveChanged();
+}
+
+/* ---------- live layer (mockup only: simulated locally with timers, no network) ---------- */
+/* Replay timeline in real concert minutes per step (Appendix C order), starting 7:10 pm. Bows = end. */
+const SCHED=[20,2,1,5,14,12,20,2,17,6,15,12,0];
+const START=SCHED.map((_,i)=>SCHED.slice(0,i).reduce((a,b)=>a+b,0));
+const END=START[T.length-1]*60;
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+let conn="live",liveStep=4,demoT=(START[4]+3)*60,demoOn=false,speed=60,demoTimer=null,lastTick=0;
+const mode=()=>conn==="offline"?"offline":step===liveStep?"live":"manual";
+const stepAt=t=>{let i=0;while(i<T.length-1&&t>=START[i+1]*60)i++;return i};
+const clock=t=>{const m=19*60+10+Math.floor(t/60),h=Math.floor(m/60),mm=String(m%60).padStart(2,"0");return lang==="es"?`${h}:${mm}`:`${h-12}:${mm} pm`};
+function setLive(i){
+  if(i===liveStep)return;
+  const m0=mode();liveStep=i;
+  if(m0==="live"){step=i;store.set("step",step);drawCard(true);drawPager()}
+  else if(mode()!==m0)drawCard(false); /* live caught up with a manual step: tag changes */
+  drawDots();liveChanged();
+}
+function backToLive(){if(conn==="offline")return;step=liveStep;drawTracker()}
+function tick(){
+  const now=performance.now();demoT+=(now-lastTick)/1000*speed;lastTick=now;
+  if(demoT>=END){demoT=END;setLive(T.length-1);stopDemo();return}
+  setLive(stepAt(demoT));drawClock();
+}
+function playDemo(){
+  if(demoT>=END){demoT=0}
+  conn="live";demoOn=true;lastTick=performance.now();
+  clearInterval(demoTimer);demoTimer=setInterval(tick,200);
+  const i=stepAt(demoT);if(i!==liveStep)setLive(i);
+  drawTracker();drawDemo();
+}
+function stopDemo(){demoOn=false;clearInterval(demoTimer);demoTimer=null;drawDemo();liveChanged()}
+function restartDemo(){stopDemo();demoT=0;liveStep=0;step=0;playDemo()}
+function drawDemo(){
+  $("dc").innerHTML=`<div class="row"><button class="btn pri" id="dPlay" aria-pressed="${demoOn}">${esc(u(demoOn?"pause":"play"))}</button><button class="btn" id="dRe">${esc(u("restart"))}</button><span class="lbl">${esc(u("speed"))}</span><div class="seg" role="group" aria-label="${esc(u("speed"))}">${[1,30,60].map(x=>`<button data-spd="${x}" aria-pressed="${speed===x}">${x}×</button>`).join("")}</div></div><p class="clk" id="dclk"></p>`;
+  drawClock();
+}
+function drawClock(){const c=$("dclk");if(c)c.textContent=`${u("step")} ${liveStep+1} ${u("of")} ${T.length} · ${clock(demoT)}`}
+/* review panel presets: 1 live/following, 2 manual override, 3 offline, 4 demo running */
+function applyPreset(n,nav){
+  demoOn=false;clearInterval(demoTimer);demoTimer=null;
+  if(n===4){conn="live";demoT=0;liveStep=0;step=0;$("demo").open=true}
+  else{conn=n===3?"offline":"live";liveStep=4;demoT=(START[4]+3)*60;step=n===2?5:4}
+  if(nav&&VARIANT==="A"&&curView()!=="now")location.hash="#now";
+  drawTracker();drawDemo();
+  if(n===4)playDemo();
+}
+function updateRv(){
+  const m=mode(),cur=demoOn?4:m==="offline"?3:m==="manual"?2:1;
+  document.querySelectorAll("#rv [data-rv]").forEach(b=>{if(b.dataset.rv!=="push")b.setAttribute("aria-pressed",+b.dataset.rv===cur)});
+  $("rvPush").disabled=conn==="offline"||liveStep===T.length-1;
+  $("rvSt").textContent=`Variant ${VARIANT} · ${m} · viewing step ${step+1} · live step ${liveStep+1}${demoOn?` · demo ${speed}×`:""}`;
+}
+
+/* ===== Variant A, "Quiet tag": tag in the tracker eyebrow line, Now playing only ===== */
+const VARIANT="A";
+function tagHTML(){
+  const m=mode();
+  if(m==="live")return `<span class="ltag">● ${esc(u("live"))}</span>`;
+  if(m==="manual")return `<span class="ltag m">${esc(u("manual"))} · <button class="b2l" data-b2l="1">${esc(u("backToLive"))}</button></span>`;
+  return `<span class="ltag o">${esc(u("offline"))} · ${esc(u("manual").toLowerCase())}</span>`;
+}
+function liveChanged(){updateRv()}
+
+/* ---------- etiquette, glossary, note ---------- */
+function drawEtc(){
+  $("rules").innerHTML=RULES.map(r=>`<li><b>${esc(r[L()])}</b>${esc(r[2+L()])}</li>`).join("");
+  $("gloss").innerHTML=Object.values(G).map(g=>`<div><dt>${esc(g[L()])}</dt><dd>${esc(g[2+L()])}</dd></div>`).join("");
+  $("jtext").innerHTML=JNOTE.map(p=>{const t=p[L()];if(t[0]!=="•")return `<p>${esc(t)}</p>`;const [a,b]=t.slice(1).split("|");return `<p class="mo"><span class="eb">${esc(a)}</span><br>${esc(b)}</p>`}).join("");
+}
+
+/* ---------- render all ---------- */
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(UI[k])e.textContent=u(k)});
+  document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  document.querySelectorAll("#lvlSeg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.lvl===lvl));
+  drawMap();drawProgram();drawTracker();drawDemo();drawEtc();
+}
+const VIEWS=["now","stage","program","etiquette","juanjo"];
+const curView=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"now";
+function route(){
+  const v=curView();liveChanged();
+  VIEWS.forEach(x=>$(x).classList.toggle("on",x===v));
+  document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  drawer(false);if(v!=="stage"&&sel){sel=null;drawMap()}window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0);
+}
+function drawer(o){$("side").classList.toggle("open",o);$("scrim").classList.toggle("on",o);$("menuBtn").setAttribute("aria-expanded",o)}
+window.addEventListener("hashchange",route);
+$("menuBtn").addEventListener("click",()=>drawer(!$("side").classList.contains("open")));
+$("scrim").addEventListener("click",()=>drawer(false));
+
+/* ---------- events ---------- */
+function showG(k){const g=G[k];if(!g)return;$("popT").textContent=g[L()];$("popD").textContent=g[2+L()];$("pop").classList.add("on")}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-s]");
+  if(!t){return}
+  if(t.dataset.g){e.preventDefault();showG(t.dataset.g);return}
+  if(t.id==="popX"){$("pop").classList.remove("on");return}
+  if(t.dataset.rv){if(t.dataset.rv==="push"){if(conn!=="offline"&&liveStep<T.length-1){demoT=START[liveStep+1]*60;setLive(liveStep+1);drawClock()}}else applyPreset(+t.dataset.rv,true);return}
+  if(t.dataset.b2l){backToLive();return}
+  if(t.dataset.go){location.hash="#now";return}
+  if(t.id==="dPlay"){demoOn?stopDemo():playDemo();return}
+  if(t.id==="dRe"){restartDemo();return}
+  if(t.dataset.spd){speed=+t.dataset.spd;drawDemo();liveChanged();return}
+  if(t.dataset.lang){lang=t.dataset.lang;store.set("lang",lang);render();return}
+  if(t.dataset.lvl!==undefined){lvl=+t.dataset.lvl;store.set("lvl",lvl);render();return}
+  if(t.dataset.s){sel=sel===t.dataset.s?null:t.dataset.s;subI=0;drawMap();return}
+  if(t.dataset.fam){fam=t.dataset.fam;drawMap();return}
+  if(t.dataset.sub!==undefined){subI=+t.dataset.sub;drawDrawer();return}
+  if(t.id==="drwX"){sel=null;drawMap();return}
+  if(t.dataset.f){filt=t.dataset.f;drawMap();return}
+  if(t.id==="nx"){step++;drawTracker();return}
+  if(t.id==="pv"){step--;drawTracker();return}
+  if(t.dataset.st!==undefined){step=+t.dataset.st;drawTracker();return}
+});
+document.addEventListener("keydown",e=>{
+  const g=e.target.closest&&e.target.closest("[data-s]");
+  if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=sel===g.dataset.s?null:g.dataset.s;subI=0;drawMap()}
+  if(e.key==="Escape"){$("pop").classList.remove("on");drawer(false);if(sel){sel=null;drawMap()}}
+});
+render();route();
+applyPreset(1,false);
+if(innerWidth>=600)$("rv").open=true;
+}
+</script>
+</body>
+</html>

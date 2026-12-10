@@ -1,0 +1,103 @@
+# QA report: MVP app (P3-01 build), automated (P3-02)
+
+Date: 10 Dec 2026, 3:08 PM PT. App: `app/index.html` (83,077 bytes, md5 62267acf…). Not edited.
+Script: `/workspace/cc-qa/mvp/qa-mvp.mjs`. Run: `cd /workspace/cc-qa && node mvp/qa-mvp.mjs`.
+All rows: `/workspace/cc-qa/mvp/report-rows.md` and `results.json`.
+Environments: `file://` and a local http server. Clock: Playwright `page.clock`, PT time zone.
+Widths 360, 390, 768, 1280. Languages EN, ES.
+
+## Result
+
+| Scope | Passed | Failed | Blocked |
+|---|---|---|---|
+| P3-02 checks 1–29 (all rows, both environments) | 263 | 0 | 0 |
+| Extra checks X1–X3 | 6 | 0 | 0 |
+| **Total rows** | **269** | **0** | **0** |
+
+One environment artifact: on http, one row logged `favicon.ico` 404. The browser asks the test server for a favicon; the app has no favicon link. Not an app defect.
+
+## Checks
+
+| # | Check | Rows (pass/fail) | Measured |
+|---|---|---|---|
+| 1 | No console/page errors, 360/390/768/1280, EN/ES, URLs plain/debug/invalid start | 16/0 | 0 app errors |
+| 2 | Fresh browser: EN, Nerd | 2/0 | EN, Nerd |
+| 3 | Toggles re-render all 5 screens; open program piece stays open | 2/0 | all screens change and restore |
+| 4 | Glossary links open an entry, EN/ES | 4/0 | 13 keys, all open |
+| 5 | 13 steps; Back off on 1, Next off on 13; outside window step persists | 2/0 | ok |
+| 6 | Applause line per step (Appendix C), EN/ES | 4/0 | 13/13 correct |
+| 7 | Stage: 17 wedges clickable + Enter/Space; drawer closes ×, Esc, re-tap, screen change | 2/0 | ok |
+| 8 | Piece and family filters dim the right sections | 2/0 | ok |
+| 9 | Pitch bars / dotted unpitched | 2/0 | ok |
+| 10 | Mouse hover tooltip; no sticky hover after touch | 2/0 | ok |
+| 11 | No horizontal scroll at 360, 5 screens × 4 states, EN/ES | 80/0 | scrollWidth = clientWidth |
+| 12 | Reduced motion: no pulse, slide, crossfade | 2/0 | animation none, transition 0 s |
+| 13 | Offline after first load: screens, language, level | 2/0 | ok |
+| 14 | Before start / no start / invalid `?start=`: Offline · manual, step kept, not blank | 20/0 | before start → step 1, no live marker; default TL (5 Dec, past) and invalid → after end → step 13 |
+| 15 | 12 boundaries, delay ≤ 10 s | 26/0 | max 0.50 s, p95 ≤ 0.50 s (file); max 0.19 s (http). Resolution 0.25 s |
+| 16 | After end: Offline, step 13 unless moved by hand | 8/0 | ok, live marker on 13 in ink-subtle |
+| 17 | `?start=HH:MM` = today; `?start=YYYY-MM-DDTHH:MM` = that date | 8/0 | ok |
+| 18 | Manual (Back/Next/grid) → "Back to live"; one tap → live step | 7/0 | ok |
+| 19 | Live catches up with manual step → Live | 2/0 | ok |
+| 20 | Network loss mid-window: step changes, not blank, manual works | 2/0 | ok |
+| 21 | visibilitychange after jump of 2 boundaries | 2/0 | step 4 → 7 at once |
+| 22 | Reload in window ignores stored cc_step | 2/0 | ok |
+| 23 | Demo 1×/30×/60×, pause, restart, offline, manual + Back to live | 11/0 | runs 1 → 13, stops at Bows, strip "Demo" |
+| 24 | No review panel without `?debug=1` | 2/0 | ok |
+| 25 | Strip full title, 360/390, 4 states, EN/ES | 32/0 | no ellipsis, no clip; 1 line (32 px) or 2 lines (53 px) |
+| 26 | Touch targets ≥ 44 px, listed controls, 360/390/1280, EN/ES | 12/0 | min 44 |
+| 27 | New intro line, EN/ES; old "Tap Next…" gone | 4/0 | ok |
+| 28 | No secrets | 1/0 | 1 grep hit: Spanish word "secreto" in concert content. Not a secret |
+| 29 | No new external requests | 2/0 | only Google Fonts (as v10) |
+| X1 | Page open before start → start → Live | 2/0 | ok |
+| X2 | Desktop sidebar below sticky header when strip wraps | 2/0 | both 95 px |
+| X3 | DST fall-back (1 Nov 2026) inside window | 2/0 | elapsed time correct |
+
+## P3-01 acceptance criteria (review)
+
+| AC | Result | Evidence |
+|---|---|---|
+| 1 file:// no errors 360–1280 | Pass | check 1 |
+| 2 `?start=` 5 min ago → Live, step 1 | Pass | strip "● Live · Settle in" |
+| 3 boundaries ≤ 10 s | Pass | max 0.50 s |
+| 4 before/after/no start | Pass | check 14, 16 |
+| 5 override + Back to live | Pass | check 18 |
+| 6 demo 1×/30×/60× | Pass | check 23 |
+| 7 no review panel | Pass | check 24 |
+| 8 strip title visible | Pass | check 25 |
+| 9 touch ≥ 44 | Pass | check 26 |
+| 10 intro EN/ES | Pass | check 27 |
+| 11 reduced motion | Pass | check 12 |
+| 12 other screens as mockup B | Pass | stage, program, etiquette, juanjo text identical to mockup B at 390 and 1280 |
+| 13 inputs unchanged | Pass | v10 and mockup B mtime 14:10 PT, before build 14:40 PT |
+| 14 size ≤ 95,738 bytes | Pass | 83,077 (1.04 × mockup B) |
+
+## Code review (diff vs mockup B)
+
+- Content data: `G`, `S`, `P`, `T`, `RULES`, `JNOTE`, `FAM`, `GEO`, `LAB`, `SUB` identical to mockup B.
+  vs v10: only step 1 text changed (silent / Do Not Disturb), as approved.
+- `UI`: only `nowS` replaced (new live-mode text, EN/ES) and `demoS` added ("Demo"/"Demo").
+- `TL` block as specified: 2026-12-05, 19:10, [20,2,1,5,14,12,20,2,17,6,15,12,0], `cues: []`. `SCHED` removed.
+- Review panel `#rv`, its CSS and `applyPreset` removed. Debug panel only with `?debug=1`.
+- No secrets. No new external requests or libraries.
+
+Deviations and observations (all minor, no fix needed):
+1. Debug panel text is English only. It is a dev tool. Builder reported it.
+2. Top bar is 62 px, not 60 (44 px toggles). No horizontal scroll at 360.
+3. Drawer sub-instrument buttons also grew to 44 px (shared CSS rule). Harmless.
+4. Debug panel: if you jump with it from outside the window into the window, the shown step stays (shown 13) and the strip offers "Back to live". A normal page load in the window shows the live step. Dev tool only.
+5. Demo clock line always starts at `TL.start` (7:10 pm), also with `?start=`. Cosmetic.
+6. The strip label is shown in lowercase small caps ("● live", "offline · manual"), as in approved mockup B.
+7. Crossfade: with the Playwright fake clock the fade looks frozen mid-way. With the real clock the card ends at full opacity (checked). Test artifact, not a defect.
+
+## Verdict
+
+Ready to push to the repo. No P3-04 fix task needed.
+Still open: manual phone tests (1 iOS, 1 Android). Checklist: `docs/manual-phone-checklist.md`.
+
+## Screenshots (390 px, ES, longest title "Sinfonía n.º 5 · IV. Allegro non troppo")
+
+- `app/shots/strip-390-es-live.png`: Live, 1 line.
+- `app/shots/strip-390-es-manual.png`: Manual, 2 lines, "Volver al directo" visible.
+- `app/shots/strip-390-es-offline.png`: Offline, 2 lines, full title visible.
+- `app/shots/topbar-360-es-offline.png`: top bar + strip at 360 px, no overflow.
