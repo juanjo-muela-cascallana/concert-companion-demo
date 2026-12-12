@@ -21,11 +21,11 @@ const FILE = 'file://' + APP;
 const BASES = [['file', FILE], ['http', HTTP]];
 
 // timeline (minutes from start): boundaries at end of steps 1..12
-const DUR = [20, 2, 1, 5, 14, 12, 20, 2, 17, 6, 15, 12, 0];
+const DUR = [5, 2, 1, 5, 14, 12, 20, 2, 17, 6, 15, 12, 0];
 const OFF = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)); // OFF[i] = start of step i+1 (min)
-const END_MIN = OFF[12]; // 126
+const END_MIN = OFF[12]; // 111
 const T = (h, m, s = 0, d = 10) => new Date(2026, 11, d, h, m, s, 0).getTime();
-const START = T(19, 10); // ?start=19:10 today 10 Dec
+const START = T(19, 25); // ?start=19:25 today 10 Dec
 const at = min => START + min * 60000;
 
 const results = [];
@@ -80,8 +80,8 @@ const hscroll = page => page.evaluate(() => ({ sw: document.documentElement.scro
 
 // ---------- A1: console errors ----------
 for (const [env, base] of BASES) for (const width of [360, 390, 768, 1280]) for (const lang of ['en', 'es']) {
-  const { ctx, page, errs, bad } = await open(base, { query: '?start=19:10', time: at(5), width, height: width >= 768 ? 900 : 844, lang });
-  for (const v of ['stage', 'program', 'etiquette', 'juanjo', 'now']) await goView(page, v);
+  const { ctx, page, errs, bad } = await open(base, { query: '?start=19:25', time: at(2), width, height: width >= 768 ? 900 : 844, lang });
+  for (const v of ['stage', 'program', 'etiquette', 'note', 'now']) await goView(page, v);
   for (const q of ['', '?debug=1', '?start=abc', '?start=2026-02-31T10:00', '?start=2026-12-10T19:00']) { await page.goto(base + q); await page.waitForTimeout(200); }
   const fav = errs.filter(e => /favicon\.ico/.test(e));
   const appErrs = errs.filter(e => !/favicon\.ico/.test(e));
@@ -99,18 +99,18 @@ for (const [env, base] of BASES) {
 
 // ---------- A3: toggles re-render every screen; open program pieces stay open ----------
 for (const [env, base] of BASES) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(30) });
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(20) });
   await goView(page, 'program');
   await page.locator('details.piece > summary').first().click(); await page.waitForTimeout(200);
   const out = []; let ok = true;
-  const snap = () => page.evaluate(() => ['now', 'stage', 'program', 'etiquette', 'juanjo'].map(v => v + '=' + document.getElementById(v).innerText.replace(/\s+/g, ' ').trim()).join('\n') + '\nstrip=' + document.getElementById('strip').innerText + '\nopen=' + [...document.querySelectorAll('details.piece')].map(d => +d.open).join(','));
+  const snap = () => page.evaluate(() => ['now', 'stage', 'program', 'etiquette', 'note'].map(v => v + '=' + document.getElementById(v).innerText.replace(/\s+/g, ' ').trim()).join('\n') + '\nstrip=' + document.getElementById('strip').innerText + '\nopen=' + [...document.querySelectorAll('details.piece')].map(d => +d.open).join(','));
   const s0 = await snap();
   await page.click('#langSeg [data-lang=es]'); await page.waitForTimeout(200); const s1 = await snap();
   await page.click('#langSeg [data-lang=en]'); await page.waitForTimeout(200); const s2 = await snap();
   const lv = {};
   for (const l of [0, 1]) { await page.click(`#lvlSeg [data-lvl="${l}"]`); await page.waitForTimeout(200); lv[l] = await snap(); }
   await page.click('#lvlSeg [data-lvl="2"]'); await page.waitForTimeout(200); const s3 = await snap();
-  const views = ['now', 'stage', 'program', 'etiquette', 'juanjo'];
+  const views = ['now', 'stage', 'program', 'etiquette', 'note'];
   const part = (s, v) => { const a = s.split('\n'); const i = a.findIndex(x => x.startsWith(v + '=')); let j = a.findIndex((x, k) => k > i && views.some(w => x.startsWith(w + '=')) || x.startsWith('strip=')); return a.slice(i, j).join('\n'); };
   for (const v of views) {
     const langChanged = part(s0, v) !== part(s1, v);
@@ -266,7 +266,7 @@ const isDemo = s => /^demo ·/i.test(s.strip);
 
 // ---------- B14: before start / no start / invalid ----------
 for (const [env, base] of BASES) for (const lang of ['en', 'es']) {
-  const cases = [['before start (now = start − 1 min)', '?start=19:10', T(19, 9), null], ['no start param (TL 5 Dec, past)', '', new Date(2026, 11, 10, 12, 0).getTime(), null], ['invalid ?start=abc', '?start=abc', new Date(2026, 11, 10, 12, 0).getTime(), null], ['invalid date ?start=2026-02-31T19:10', '?start=2026-02-31T19:10', new Date(2026, 11, 10, 12, 0).getTime(), null]];
+  const cases = [['before start (now = start − 1 min)', '?start=19:25', T(19, 24), null], ['no start param (TL 5 Dec, past)', '', new Date(2026, 11, 10, 12, 0).getTime(), null], ['invalid ?start=abc', '?start=abc', new Date(2026, 11, 10, 12, 0).getTime(), null], ['invalid date ?start=2026-02-31T19:25', '?start=2026-02-31T19:25', new Date(2026, 11, 10, 12, 0).getTime(), null]];
   for (const [label, q, time] of cases) {
     const { ctx, page, errs } = await open(base, { query: q, time, lang });
     const s = await S(page);
@@ -286,14 +286,14 @@ for (const [env, base] of BASES) for (const lang of ['en', 'es']) {
 // ---------- B15 + P3-01 AC2: in window start+5 -> Live step 1; 12 boundaries ----------
 const boundaryRows = [];
 for (const [env, base] of BASES) {
-  { const { ctx, page } = await open(base, { query: '?start=19:10', time: at(5) });
+  { const { ctx, page } = await open(base, { query: '?start=19:25', time: at(2) });
     const s = await S(page);
-    rec(2.5, 'P3-01 AC2: ?start= 5 min ago → Live, step = step for 5 min elapsed (step 1)', env, 'EN', 390, isLive(s) && s.shown === 1 && s.liveMark === 1, `strip="${s.strip}", shown=${s.shown}, live marker=${s.liveMark}`);
+    rec(2.5, 'P3-01 AC2: ?start= 2 min ago → Live, step = step for 2 min elapsed (step 1)', env, 'EN', 390, isLive(s) && s.shown === 1 && s.liveMark === 1, `strip="${s.strip}", shown=${s.shown}, live marker=${s.liveMark}`);
     await ctx.close(); }
   const delays = [];
   for (let k = 1; k <= 12; k++) {
     const b = at(OFF[k]);
-    const { ctx, page } = await open(base, { query: '?start=19:10', time: b - 2000 });
+    const { ctx, page } = await open(base, { query: '?start=19:25', time: b - 2000 });
     const s0 = await S(page);
     let changed = null;
     for (let t = -2000; t <= 12000; t += 250) {
@@ -318,21 +318,21 @@ for (const [env, base] of BASES) {
 
 // ---------- B16: after end ----------
 for (const [env, base] of BASES) {
-  { const { ctx, page } = await open(base, { query: '?start=19:10', time: at(END_MIN), step: null });
+  { const { ctx, page } = await open(base, { query: '?start=19:25', time: at(END_MIN), step: null });
     const s = await S(page);
     rec(16, 'After end (now = end exactly): Offline · manual, step 13', env, 'EN', 390, isOff(s) && s.shown === 13 && s.liveMark === 13, `strip="${s.strip}", shown=${s.shown}, live marker=${s.liveMark}, grid ink-subtle=${s.dotsOff}`);
     await ctx.close(); }
-  { const { ctx, page } = await open(base, { query: '?start=19:10', time: at(END_MIN + 30), step: 4 });
+  { const { ctx, page } = await open(base, { query: '?start=19:25', time: at(END_MIN + 30), step: 4 });
     const s = await S(page);
     rec(16, 'After end, stored cc_step=5 restored (moved by hand earlier)', env, 'EN', 390, isOff(s) && s.shown === 5, `strip="${s.strip}", shown=${s.shown}`);
     await ctx.close(); }
   { // following listener crosses the end while page is open
-    const { ctx, page } = await open(base, { query: '?start=19:10', time: at(END_MIN) - 3000 });
+    const { ctx, page } = await open(base, { query: '?start=19:25', time: at(END_MIN) - 3000 });
     await page.clock.runFor(5000); const s = await S(page);
     rec(16, 'Following listener crosses end while open → Offline, shown moves to step 13', env, 'EN', 390, isOff(s) && s.shown === 13, `strip="${s.strip}", shown=${s.shown}`);
     await ctx.close(); }
   { // manual listener crosses the end
-    const { ctx, page } = await open(base, { query: '?start=19:10', time: at(END_MIN) - 3000 });
+    const { ctx, page } = await open(base, { query: '?start=19:25', time: at(END_MIN) - 3000 });
     await page.click('#dots [data-st="3"]');
     await page.clock.runFor(5000); const s = await S(page);
     rec(16, 'Manual listener (step 4) crosses end while open → Offline, keeps step 4', env, 'EN', 390, isOff(s) && s.shown === 4, `strip="${s.strip}", shown=${s.shown}`);
@@ -341,19 +341,19 @@ for (const [env, base] of BASES) {
 
 // ---------- B17: ?start formats ----------
 for (const [env, base] of BASES) {
-  { const { ctx, page } = await open(base, { query: '?start=19:10', time: T(19, 15) });
+  { const { ctx, page } = await open(base, { query: '?start=19:25', time: T(19, 27) });
     const s = await S(page);
-    rec(17, '?start=HH:MM uses today\'s local date', env, 'EN', 390, isLive(s) && s.shown === 1, `today 10 Dec 19:15, ?start=19:10 → "${s.strip}", shown=${s.shown}`);
+    rec(17, '?start=HH:MM uses today\'s local date', env, 'EN', 390, isLive(s) && s.shown === 1, `today 10 Dec 19:15, ?start=19:25 → "${s.strip}", shown=${s.shown}`);
     await ctx.close(); }
-  { const { ctx, page } = await open(base, { query: '?start=2026-12-08T19:10', time: T(19, 15, 0, 8) });
+  { const { ctx, page } = await open(base, { query: '?start=2026-12-08T19:25', time: T(19, 27, 0, 8) });
     const s = await S(page);
-    rec(17, '?start=YYYY-MM-DDTHH:MM uses that date', env, 'EN', 390, isLive(s) && s.shown === 1, `now 8 Dec 19:15, ?start=2026-12-08T19:10 → "${s.strip}", shown=${s.shown}`);
+    rec(17, '?start=YYYY-MM-DDTHH:MM uses that date', env, 'EN', 390, isLive(s) && s.shown === 1, `now 8 Dec 19:15, ?start=2026-12-08T19:25 → "${s.strip}", shown=${s.shown}`);
     await ctx.close(); }
-  { const { ctx, page } = await open(base, { query: '?start=2026-12-11T19:10', time: T(19, 15, 0, 8) });
+  { const { ctx, page } = await open(base, { query: '?start=2026-12-11T19:25', time: T(19, 27, 0, 8) });
     const s = await S(page);
-    rec(17, '?start= future date → before start → Offline', env, 'EN', 390, isOff(s), `now 8 Dec 19:15, ?start=2026-12-11T19:10 → "${s.strip}", shown=${s.shown}`);
+    rec(17, '?start= future date → before start → Offline', env, 'EN', 390, isOff(s), `now 8 Dec 19:15, ?start=2026-12-11T19:25 → "${s.strip}", shown=${s.shown}`);
     await ctx.close(); }
-  { const { ctx, page } = await open(base, { query: '?start=19:10', time: T(19, 15, 0, 8) });
+  { const { ctx, page } = await open(base, { query: '?start=19:25', time: T(19, 27, 0, 8) });
     const s = await S(page);
     rec(17, '?start=HH:MM on another day uses that day (8 Dec)', env, 'EN', 390, isLive(s), `now 8 Dec 19:15 → "${s.strip}"`);
     await ctx.close(); }
@@ -361,7 +361,7 @@ for (const [env, base] of BASES) {
 
 // ---------- B18: manual override + Back to live ----------
 for (const [env, base] of BASES) for (const how of ['Next', 'Back', 'grid']) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(30) }); // 30 min: step 5 (28..42)
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(20) }); // 20 min: step 5 (13..27)
   const s0 = await S(page);
   if (how === 'Next') await page.click('#nx'); else if (how === 'Back') await page.click('#pv'); else await page.click('#dots [data-st="8"]');
   const s1 = await S(page);
@@ -372,7 +372,7 @@ for (const [env, base] of BASES) for (const how of ['Next', 'Back', 'grid']) {
   await ctx.close();
 }
 { // other screens: strip shows Go to now playing in Manual
-  const { ctx, page } = await open(FILE, { query: '?start=19:10', time: at(30) });
+  const { ctx, page } = await open(FILE, { query: '?start=19:25', time: at(20) });
   await page.click('#nx'); await goView(page, 'stage'); const s = await S(page);
   rec(18, 'Manual on other screens: strip action = "Go to now playing"', 'file', 'EN', 390, s.go && !s.b2l, `strip="${s.strip}", go=${s.go}`);
   await ctx.close();
@@ -380,7 +380,7 @@ for (const [env, base] of BASES) for (const how of ['Next', 'Back', 'grid']) {
 
 // ---------- B19: live catches up with manual step ----------
 for (const [env, base] of BASES) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(OFF[5]) - 10000 }); // step 5
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(OFF[5]) - 10000 }); // step 5
   await page.click('#nx'); // shown 6
   const s1 = await S(page);
   await page.clock.runFor(12000); // cross into step 6
@@ -391,7 +391,7 @@ for (const [env, base] of BASES) {
 
 // ---------- B20: network loss mid-window ----------
 for (const [env, base] of BASES) {
-  const { ctx, page, errs } = await open(base, { query: '?start=19:10', time: at(OFF[4]) - 3000 });
+  const { ctx, page, errs } = await open(base, { query: '?start=19:25', time: at(OFF[4]) - 3000 });
   await ctx.setOffline(true);
   await page.clock.runFor(5000);
   const s = await S(page);
@@ -406,7 +406,7 @@ for (const [env, base] of BASES) {
 for (const [env, base] of BASES) {
   const { ctx, page, errs } = await open(base, { offlineAfterLoad: true });
   const out = []; let ok = true;
-  for (const v of ['stage', 'program', 'etiquette', 'juanjo', 'now']) { await goView(page, v); const on = await page.evaluate(v => document.getElementById(v).classList.contains('on') && document.getElementById(v).innerText.trim().length > 20, v); out.push(`${v}:${on}`); if (!on) ok = false; }
+  for (const v of ['stage', 'program', 'etiquette', 'note', 'now']) { await goView(page, v); const on = await page.evaluate(v => document.getElementById(v).classList.contains('on') && document.getElementById(v).innerText.trim().length > 20, v); out.push(`${v}:${on}`); if (!on) ok = false; }
   await page.click('#langSeg [data-lang=es]'); const es = await page.evaluate(() => document.documentElement.lang);
   await page.click('#lvlSeg [data-lvl="0"]'); const lv = await page.evaluate(() => document.querySelector('#lvlSeg [aria-pressed=true]').dataset.lvl);
   out.push(`lang=${es}`, `lvl=${lv}`); if (es !== 'es' || lv !== '0') ok = false;
@@ -417,7 +417,7 @@ for (const [env, base] of BASES) {
 
 // ---------- B21: background return ----------
 for (const [env, base] of BASES) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(OFF[4]) - 60000 }); // step 4
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(OFF[4]) - 60000 }); // step 4
   const s0 = await S(page);
   // jump clock without running timers (sleeping tab), then fire visibilitychange
   await page.clock.setSystemTime(at(OFF[6]) + 5000); // step 6 (crossed boundaries 4 and 5)
@@ -430,7 +430,7 @@ for (const [env, base] of BASES) {
 
 // ---------- B22: reload in window ignores cc_step ----------
 for (const [env, base] of BASES) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(30), step: 10 });
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(20), step: 10 });
   const s = await S(page);
   await page.reload(); await page.waitForTimeout(300); const s2 = await S(page);
   rec(22, 'Reload in window → Live at live step (stored cc_step=11 ignored)', env, 'EN', 390, isLive(s) && s.shown === 5 && isLive(s2) && s2.shown === 5, `load: "${s.strip}" shown=${s.shown}; reload: "${s2.strip}" shown=${s2.shown}`);
@@ -466,7 +466,7 @@ for (const [env, base] of BASES) for (const spd of [1, 30, 60]) for (const offli
     // restart
     await page.click('#dRe'); const r = await S(page); const rc = await page.evaluate(() => document.getElementById('dclk').innerText);
     notes.push(`Demo restart (${env}): live marker=${r.liveMark}, shown=${r.shown}, clock="${rc}", strip="${r.strip}"`);
-    rec(23, 'Demo restart → step 1 and playing', env, 'EN', 390, r.liveMark === 1 && r.shown === 1 && /7:10 pm/.test(rc), `live=${r.liveMark}, shown=${r.shown}, clock="${rc}"`);
+    rec(23, 'Demo restart → step 1 and playing', env, 'EN', 390, r.liveMark === 1 && r.shown === 1 && /7:25 pm/.test(rc), `live=${r.liveMark}, shown=${r.shown}, clock="${rc}"`);
   }
   rec(23, `Demo ${spd}×${offline ? ', network blocked after first load' : ''}: runs 1 → 13, stops at Bows, strip "Demo"`, env, 'EN', 390, all && endS.liveMark === 13 && isDemo(endS) && paused === 'false' && pauseOk, `steps seen=${[...seen].sort((a, b) => a - b).join(',')}; end strip="${endS.strip}", demo marker=${endS.liveMark}, clock="${clk}", playing=${paused}${spd === 60 && !offline ? ', pause ok=' + pauseOk : ''}`);
   await ctx.close();
@@ -497,8 +497,8 @@ for (const [env, base] of BASES) {
 const stripRows = [];
 for (const [env, base] of BASES) for (const width of [360, 390]) for (const lang of ['en', 'es']) {
   const states = [
-    ['Live', { query: '?start=19:10', time: at(OFF[12]) - 60000 }, async () => {}],            // live step 12 = longest title
-    ['Manual', { query: '?start=19:10', time: at(OFF[12]) - 60000 }, async p => { await p.click('#dots [data-st="2"]'); await p.evaluate(() => window.scrollTo(0, 0)); }],
+    ['Live', { query: '?start=19:25', time: at(OFF[12]) - 60000 }, async () => {}],            // live step 12 = longest title
+    ['Manual', { query: '?start=19:25', time: at(OFF[12]) - 60000 }, async p => { await p.click('#dots [data-st="2"]'); await p.evaluate(() => window.scrollTo(0, 0)); }],
     ['Offline', { query: '', time: T(12, 0) }, async p => { await p.click('#dots [data-st="11"]'); await p.evaluate(() => window.scrollTo(0, 0)); }], // after end, shown step 12 by hand
     ['Demo', { query: '', time: T(12, 0) }, async p => { await p.evaluate(() => document.getElementById('demo').open = true); await p.click('#dPlay'); await p.clock.runFor((OFF[11] + 1) * 60 * 1000 / 60); await p.click('#dPlay'); await p.evaluate(() => window.scrollTo(0, 0)); }],
   ];
@@ -526,7 +526,7 @@ for (const [env, base] of BASES) for (const width of [360, 390]) for (const lang
     if (width === 360) {
       const tb = env === 'file' && lang === 'es' && stName === 'Offline' ? await shot(page, 'topbar-360-es-offline.png', '.bar') : '';
       rec(11, `No horizontal scroll at 360 px (Now playing, ${stName})`, env, lang.toUpperCase(), 360, hs.sw <= hs.cw && hs.bw <= hs.cw, `scrollWidth=${hs.sw}, clientWidth=${hs.cw}`, tb);
-      for (const v of ['stage', 'program', 'etiquette', 'juanjo']) { await goView(page, v); const h2 = await hscroll(page); rec(11, `No horizontal scroll at 360 px (${v}, ${stName})`, env, lang.toUpperCase(), 360, h2.sw <= h2.cw && h2.bw <= h2.cw, `scrollWidth=${h2.sw}, clientWidth=${h2.cw}`); }
+      for (const v of ['stage', 'program', 'etiquette', 'note']) { await goView(page, v); const h2 = await hscroll(page); rec(11, `No horizontal scroll at 360 px (${v}, ${stName})`, env, lang.toUpperCase(), 360, h2.sw <= h2.cw && h2.bw <= h2.cw, `scrollWidth=${h2.sw}, clientWidth=${h2.cw}`); }
     }
     await ctx.close();
   }
@@ -534,7 +534,7 @@ for (const [env, base] of BASES) for (const width of [360, 390]) for (const lang
 
 // ---------- C26: touch targets ----------
 for (const [env, base] of BASES) for (const width of [360, 390, 1280]) for (const lang of ['en', 'es']) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(30), width, height: 900, lang });
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(20), width, height: 900, lang });
   const size = sel => page.evaluate(sel => [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [+(r.width).toFixed(1), +(r.height).toFixed(1)]; }), sel);
   const groups = {};
   groups['top-bar EN/ES'] = await size('#langSeg button');
@@ -573,6 +573,26 @@ for (const [env, base] of BASES) for (const lang of ['en', 'es']) {
   await ctx.close();
 }
 
+
+// ---------- P3-04: demo tweaks (agnostic stage + note, 5 min settling, 30x default) ----------
+{
+  const src = fs.readFileSync(APP, 'utf8');
+  const bad = src.match(/juanjo|that.s me|aqu. estoy yo|glowing dot|punto que brilla|third stand|tercer atril|b.scame/gi) || [];
+  rec('P3-04a', 'No personal references in app (juanjo, that\u2019s me, glowing dot, third stand, B\u00fascame...)', 'static', '-', '-', bad.length === 0, bad.length + ' hit(s): ' + bad.join(', '));
+  rec('P3-04b', 'No .me dot marker or pulse keyframes in source', 'static', '-', '-', !/class="me"|\.me[\s{.]|@keyframes pulse/.test(src), 'checked class="me", .me CSS, @keyframes pulse');
+  const sum = DUR.reduce((a, b) => a + b, 0);
+  rec('P3-04c', 'TL data: start 19:25, step 1 = 5 min, window 111 min', 'static', '-', '-', /start: "19:25"/.test(src) && /durMin: 5,\s+cues: \[\] \},\s+\/\/ 1 Settle in/.test(src) && sum === 111, 'sum DUR = ' + sum);
+  for (const [env, base] of BASES) for (const lang of ['en', 'es']) {
+    const { ctx, page } = await open(base, { lang });
+    const o = await page.evaluate(() => ({ me: !!document.querySelector('.me'), note: !!document.getElementById('note'), old: !!document.getElementById('juanjo'), nav: !!document.querySelector('a[href="#note"]'), sig: document.querySelector('[data-t="sig"]')?.textContent, h: document.querySelector('[data-t="jH"]')?.textContent, spd: [...document.querySelectorAll('[data-spd]')].map(b => b.dataset.spd + ':' + b.getAttribute('aria-pressed')).join(' ') }));
+    await goView(page, 'stage');
+    const dot = await page.evaluate(() => !!document.querySelector('.me'));
+    const exp = lang === 'en' ? { sig: '\u2014 The orchestra team', h: 'A note from the orchestra team' } : { sig: '\u2014 El equipo de la orquesta', h: 'Una nota del equipo de la orquesta' };
+    rec('P3-04d', 'Stage has no dot; #note section with orchestra-team heading + signature; demo default 30x', env, lang.toUpperCase(), 390, !o.me && !dot && o.note && !o.old && o.nav && o.sig === exp.sig && o.h === exp.h && /(^| )30:true/.test(o.spd) && !/(^| )(1|60):true/.test(o.spd), JSON.stringify(o));
+    await ctx.close();
+  }
+}
+
 // ---------- C28 / C29: secrets, external requests (static + runtime) ----------
 {
   const src = fs.readFileSync(APP, 'utf8');
@@ -593,9 +613,9 @@ for (const [env, base] of BASES) for (const lang of ['en', 'es']) {
 
 // ---------- A12: reduced motion ----------
 for (const [env, base] of BASES) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: at(OFF[4]) - 2000, reducedMotion: 'reduce' });
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(OFF[4]) - 2000, reducedMotion: 'reduce' });
   await goView(page, 'stage');
-  const pulse = await page.evaluate(() => { const r = document.querySelector('.me .ring'); const cs = getComputedStyle(r); return { name: cs.animationName, dur: cs.animationDuration }; });
+  const pulse = await page.evaluate(() => { const r = document.querySelector('.me .ring'); if (!r) return { name: 'none', dur: 'n/a (dot removed)' }; const cs = getComputedStyle(r); return { name: cs.animationName, dur: cs.animationDuration }; });
   const side = await page.evaluate(() => getComputedStyle(document.getElementById('side')).transitionDuration);
   await goView(page, 'now');
   await page.clock.runFor(3000); // cross boundary, triggers crossfade attempt
@@ -605,7 +625,7 @@ for (const [env, base] of BASES) {
   await ctx.close();
 }
 { // normal motion: crossfade happens
-  const { ctx, page } = await open(FILE, { query: '?start=19:10', time: at(OFF[4]) - 2000 });
+  const { ctx, page } = await open(FILE, { query: '?start=19:25', time: at(OFF[4]) - 2000 });
   await page.clock.runFor(3000);
   const xf = await page.evaluate(() => ({ layers: document.querySelectorAll('#card .lay').length, xf: document.getElementById('card').classList.contains('xf'), shown: +(document.querySelector('#dots button.cur')?.textContent || 0) }));
   notes.push(`Normal motion, live step change: card layers=${xf.layers}, xf class=${xf.xf}, shown=${xf.shown}`);
@@ -614,7 +634,7 @@ for (const [env, base] of BASES) {
 
 // ---------- extra: page open before start, concert starts ----------
 for (const [env, base] of BASES) {
-  const { ctx, page } = await open(base, { query: '?start=19:10', time: T(19, 9) });
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: T(19, 24) });
   const s0 = await S(page);
   await page.clock.runFor(2 * 60000);
   const s1 = await S(page);
@@ -638,7 +658,7 @@ for (const [env, base] of BASES) {
   const s0 = await S(page);
   await page.clock.runFor(20 * 60000); const s1 = await S(page);
   await page.clock.runFor(30 * 60000); const s2 = await S(page);
-  rec('X3', 'Extra: DST fall-back (1 Nov 2026) inside the window: elapsed time stays correct', env, 'EN', 390, s0.shown === 2 && s1.shown === 5 && s2.shown === 7, `start 01:30 PDT; at 01:50 PDT: "${s0.strip}" shown=${s0.shown} (want 2); +20 min = 01:10 PST: "${s1.strip}" shown=${s1.shown} (want 5, 40 min elapsed); +30 min = 01:40 PST: "${s2.strip}" shown=${s2.shown} (want 7, 70 min elapsed)`);
+  rec('X3', 'Extra: DST fall-back (1 Nov 2026) inside the window: elapsed time stays correct', env, 'EN', 390, s0.shown === 5 && s1.shown === 7 && s2.shown === 9, `start 01:30 PDT; at 01:50 PDT: "${s0.strip}" shown=${s0.shown} (want 5, 20 min elapsed); +20 min = 01:10 PST: "${s1.strip}" shown=${s1.shown} (want 7, 40 min elapsed); +30 min = 01:40 PST: "${s2.strip}" shown=${s2.shown} (want 9, 70 min elapsed)`);
   await ctx.close();
 }
 

@@ -45,7 +45,7 @@ Then open `http://localhost:8000`.
 ```js
 const TL = {
   date: "2026-12-05",   // local date of the concert
-  start: "19:10",       // step 1 (Settle in) starts; the concert starts at 19:30
+  start: "19:25",       // step 1 (Settle in, 5 min) starts; the concert starts at 19:30
   // ...step durations in minutes
 };
 ```
@@ -67,7 +67,7 @@ To change the concert, edit only `TL`.
 
 **Known limit.** The timeline follows the schedule, not the real performance. It can drift. This is accepted for a demo.
 
-**See live behaviour at any time.** Open Now playing and use Demo / replay. Speeds: 1×, 30× and 60×.
+**See live behaviour at any time.** Open Now playing and use Demo / replay. Speeds: 1×, 30× (default) and 60×.
 
 ## 5. Deploy to GitHub Pages
 

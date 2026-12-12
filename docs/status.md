@@ -47,3 +47,12 @@ _Updated 10 Dec 2026, 10:55 AM PT
 - 13:54 P3-01 build done (claude via TRIAGE): app/index.html. Builder did not run browser tests. 2 h 46 min late in review.
 - 14:42 QA + code review started on box.
 - 15:09 MVP QA PASS: 269/269 automated rows, 0 fails. Phone tests (iOS+Android) pending. Next: P3-03 README via TRIAGE, push to repo, deploy approval request.
+- 15:15 README done (P3-03). Pushed 9e7d92b to main. Awaiting Juan deploy approval (GitHub Pages) + phone tests.
+- 15:16 Pages enabled (main /). First build was running; verify command aborted from Mac. URL 404 at 15:16 (build pending).
+- 15:27 Pages LIVE: root + /app/ 200. Next: Juan iPhone test, then Phase 3 gate memo.
+- 17:13 Juan iPhone test PASS (0 bugs). Requested assessment of 3 demo changes (5 min settling + 30x default, remove stage dot, orchestra team note).
+
+## 11 Dec 5:36 PM PT
+- P3-04 demo tweaks DONE (TRIAGE claude, 63 s): 5 min settling (TL 19:25, 111 min), demo default 30x, stage dot removed, note = orchestra team (#note).
+- Automated QA rerun: 278/278 PASS (run 2 had one http timing flake, runs 3-4 clean). Report: docs/qa-mvp-01.md.
+- Next: push to main, verify Pages, then Phase 3 gate memo (Android gap open).

@@ -1,6 +1,6 @@
-# QA report: MVP app (P3-01 build), automated (P3-02)
+# QA report: MVP app (P3-01 build + P3-04 demo tweaks), automated (P3-02)
 
-Date: 10 Dec 2026, 3:08 PM PT. App: `app/index.html` (83,077 bytes, md5 62267acf…). Not edited.
+Date: 11 Dec 2026, 5:33 PM PT (rerun after P3-04). App: `app/index.html` (82,273 bytes, md5 661568d8…). First run 10 Dec 2026, 3:08 PM PT: 269/269 on the P3-01 build.
 Script: `/workspace/cc-qa/mvp/qa-mvp.mjs`. Run: `cd /workspace/cc-qa && node mvp/qa-mvp.mjs`.
 All rows: `/workspace/cc-qa/mvp/report-rows.md` and `results.json`.
 Environments: `file://` and a local http server. Clock: Playwright `page.clock`, PT time zone.
@@ -12,7 +12,11 @@ Widths 360, 390, 768, 1280. Languages EN, ES.
 |---|---|---|---|
 | P3-02 checks 1–29 (all rows, both environments) | 263 | 0 | 0 |
 | Extra checks X1–X3 | 6 | 0 | 0 |
-| **Total rows** | **269** | **0** | **0** |
+| P3-01 AC2 row (2.5) | 2 | 0 | 0 |
+| P3-04 checks (a–d: no personal refs, no dot, TL 19:25/111 min, #note + sig + 30x default) | 7 | 0 | 0 |
+| **Total rows (rerun 11 Dec, after P3-04)** | **278** | **0** | **0** |
+
+Rerun history 11 Dec: run 1 = 4 fails (QA expectations still on old 20 min timeline; script updated). Run 2 = 2 fails (check 15, http, boundary 12 → 13 "no change within 12 s"; one-off timing flake in the test harness). Runs 3 and 4 = 278/0/0. Boundary delay max 0.50 s.
 
 One environment artifact: on http, one row logged `favicon.ico` 404. The browser asks the test server for a favicon; the app has no favicon link. Not an app defect.
 
@@ -68,7 +72,7 @@ One environment artifact: on http, one row logged `favicon.ico` 404. The browser
 | 9 touch ≥ 44 | Pass | check 26 |
 | 10 intro EN/ES | Pass | check 27 |
 | 11 reduced motion | Pass | check 12 |
-| 12 other screens as mockup B | Pass | stage, program, etiquette, juanjo text identical to mockup B at 390 and 1280 |
+| 12 other screens as mockup B | Pass | stage, program, etiquette, note text identical to mockup B (P3-01 build; P3-04 later changed stage, note and step 1 text on purpose) at 390 and 1280 |
 | 13 inputs unchanged | Pass | v10 and mockup B mtime 14:10 PT, before build 14:40 PT |
 | 14 size ≤ 95,738 bytes | Pass | 83,077 (1.04 × mockup B) |
 
@@ -90,10 +94,19 @@ Deviations and observations (all minor, no fix needed):
 6. The strip label is shown in lowercase small caps ("● live", "offline · manual"), as in approved mockup B.
 7. Crossfade: with the Playwright fake clock the fade looks frozen mid-way. With the real clock the card ends at full opacity (checked). Test artifact, not a defect.
 
+## P3-04 demo tweaks (11 Dec 2026)
+
+- TL: start 19:25, step 1 = 5 min, window 111 min (concert still starts 7:30 pm). Demo default 30× (full replay 3 min 42 s; settling 10 s).
+- Stage: personal dot, pulse CSS and Violas "(that's me)" label removed. Subtitle and step 1 text neutral.
+- Note section: id `#note`, "From the orchestra" / "A note from the orchestra team", signature "— The orchestra team" (EN/ES), text in "we" form.
+- QA script updated: new timeline, step offsets, DST test, #note, reduced-motion check (dot gone), rows P3-04a–d.
+- Also removed by the builder (not in the spec): unused UI key `me`, "(me!)" / "(¡yo!)" in Schubert I notes.
+- Case-insensitive grep: 0 matches for juanjo, that's me, aquí estoy yo, glowing dot, punto que brilla, third stand, tercer atril, Búscame.
+
 ## Verdict
 
-Ready to push to the repo. No P3-04 fix task needed.
-Still open: manual phone tests (1 iOS, 1 Android). Checklist: `docs/manual-phone-checklist.md`.
+P3-04 (demo tweaks) applied and verified. Ready to push. iPhone live test PASS (Juan, 11 Dec). Android not tested.
+Still open: manual Android phone test (no Android phone available). Checklist: `docs/manual-phone-checklist.md`.
 
 ## Screenshots (390 px, ES, longest title "Sinfonía n.º 5 · IV. Allegro non troppo")
 

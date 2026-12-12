@@ -97,9 +97,6 @@ h2{font-size:28px;line-height:1.2;margin-bottom:var(--s1)}
 .w.off{opacity:.12}
 .guide{fill:none;stroke:var(--rule);stroke-width:1;stroke-dasharray:2 6}
 .pod circle{fill:none;stroke:var(--ink-muted);stroke-width:1}
-.me circle{fill:var(--accent);stroke:var(--ground);stroke-width:2}
-.me .ring{fill:none;stroke:var(--accent);stroke-width:1;animation:pulse 2.4s infinite}
-@keyframes pulse{0%{r:8;opacity:1}100%{r:22;opacity:0}}
 #tip{position:absolute;z-index:3;pointer-events:none;background:var(--surface);border:1px solid var(--rule);padding:var(--s2) var(--s3);display:none;white-space:nowrap;transform:translate(-50%,-115%)}
 #tip b{display:block;font-weight:500;font-size:18px}
 #tip span{font-size:15px;color:var(--ink-subtle)}
@@ -175,7 +172,6 @@ details.mv li{margin:0 0 var(--s3)}
 .note p{margin:0 0 var(--s4);color:var(--ink-muted);max-width:34em}
 .note .mo{padding:var(--s4) 0 0;border-top:1px solid var(--rule)}
 .note .sig{font-style:italic;font-size:24px;color:var(--ink)}
-.draft{display:inline-block;font-size:15px;color:var(--ink-subtle);font-style:italic;border:1px solid var(--rule);background:var(--surface);padding:var(--s1) var(--s3);margin-bottom:var(--s6)}
 
 /* glossary popup */
 #pop{position:fixed;left:var(--s4);right:var(--s4);bottom:var(--s4);max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--rule);padding:var(--s4) var(--s6);z-index:50;display:none}
@@ -245,7 +241,7 @@ details.mv li{margin:0 0 var(--s3)}
   <a href="#stage" data-t="tStage">The stage</a>
   <a href="#program" data-t="tProg">Program</a>
   <a href="#etiquette" data-t="tEtq">Etiquette</a>
-  <a href="#juanjo" data-t="tJ">From Juanjo</a>
+  <a href="#note" data-t="tJ">From the orchestra</a>
   </nav>
 </aside>
 <main>
@@ -260,7 +256,7 @@ details.mv li{margin:0 0 var(--s3)}
 
 <section id="stage">
   <h2 data-t="stH">The stage, from your seat</h2>
-  <p class="sub" data-t="stS">You are looking at the orchestra from the audience. Tap any section. The glowing dot is me, third stand of the violas.</p>
+  <p class="sub" data-t="stS">You are looking at the orchestra from the audience. Tap any section.</p>
   <div class="pieces" id="pieces2"></div>
   <div class="amp">
     <span class="cap tl" data-t="sr">Stage right ←</span><span class="cap tr" data-t="sl">→ Stage left</span>
@@ -285,9 +281,9 @@ details.mv li{margin:0 0 var(--s3)}
   <div class="gl"><h3 data-t="glH">Glossary</h3><dl id="gloss"></dl></div>
 </section>
 
-<section id="juanjo">
-  <h2 data-t="jH">A note from Juanjo</h2>
-  <div class="note"><div id="jtext"></div><p class="sig">— Juanjo</p></div>
+<section id="note">
+  <h2 data-t="jH">A note from the orchestra team</h2>
+  <div class="note"><div id="jtext"></div><p class="sig" data-t="sig">— The orchestra team</p></div>
 </section>
 </main>
 </div>
@@ -303,13 +299,13 @@ kick2:["Hertz Hall · Saturday 5 December · 7:30 pm","Hertz Hall · sábado 5 d
 kick:["UC Berkeley Philharmonia Orchestra · Hertz Hall · Sat 5 Dec, 7:30 pm","Orquesta Philharmonia de UC Berkeley · Hertz Hall · sáb 5 dic, 19:30"],
 title:["Tonight’s concert companion","Tu guía para el concierto de esta noche"],
 brand:["Concert companion","Guía del concierto"],l0:["New","Novato"],l1:["Curious","Curioso"],l2:["Nerd","Experto"],
-tNow:["Now playing","Ahora"],tStage:["The stage","El escenario"],tProg:["Program","Programa"],tEtq:["Etiquette","Protocolo"],tJ:["From Juanjo","De Juanjo"],
+tNow:["Now playing","Ahora"],tStage:["The stage","El escenario"],tProg:["Program","Programa"],tEtq:["Etiquette","Protocolo"],tJ:["From the orchestra","De la orquesta"],
 nowH:["Where are we now?","¿Por dónde vamos?"],nowS:["The tracker follows the concert by itself. You will always see what is happening and what to listen for. You can move it by hand whenever you like.","El seguimiento avanza solo con el concierto. Siempre verás qué está pasando y qué escuchar. Puedes moverlo a mano cuando quieras."],
-stH:["The stage, from your seat","El escenario, desde tu butaca"],stS:["You are looking at the orchestra from the audience. Tap any section. The glowing dot is me, third stand of the violas.","Estás viendo la orquesta desde el público. Toca cualquier sección. El punto que brilla soy yo, en el tercer atril de violas."],
+stH:["The stage, from your seat","El escenario, desde tu butaca"],stS:["You are looking at the orchestra from the audience. Tap any section.","Estás viendo la orquesta desde el público. Toca cualquier sección."],
 pgH:["Tonight’s program","El programa de esta noche"],pgS:["About 85 minutes of music with one intermission. Tap a piece to open it; dotted words have a short definition.","Unos 85 minutos de música con un descanso. Toca una obra para abrirla; las palabras subrayadas tienen una definición corta."],
 src:["Notes draw on program notes from the San Francisco Symphony, Boston Symphony, Berliner Philharmoniker and Cleveland Orchestra, and on UC Berkeley Department of Music pages.","Las notas se basan en notas al programa de la San Francisco Symphony, la Boston Symphony, la Filarmónica de Berlín y la Cleveland Orchestra, y en páginas del Departamento de Música de UC Berkeley."],
 etH:["Concert etiquette in 30 seconds","El protocolo en 30 segundos"],etS:["No dress code and no exam. A few habits make the evening smoother for everyone.","Sin código de vestimenta ni examen. Unas pocas costumbres hacen la noche más agradable para todos."],
-glH:["Glossary","Glosario"],jH:["A note from Juanjo","Una nota de Juanjo"],draft:["Draft for Juanjo to edit","Borrador para que Juanjo lo edite"],
+glH:["Glossary","Glosario"],jH:["A note from the orchestra team","Una nota del equipo de la orquesta"],sig:["— The orchestra team","— El equipo de la orquesta"],
 all:["Whole orchestra","Toda la orquesta"],tap:["Tap a section on the plan or a name above to meet it.","Toca una sección del plano o un nombre de arriba para conocerla."],
 players:["players","músicos"],plays:["Playing in","Toca en"],notTonight:["Not in this piece: listen to who is.","No toca en esta obra: escucha a quien sí."],
 prev:["Back","Atrás"],next:["Next","Siguiente"],step:["Step","Paso"],of:["of","de"],
@@ -317,7 +313,7 @@ clapY:["Applause is welcome","Puedes aplaudir"],clapN:["Hold your applause","No 
 live:["Live","En directo"],manual:["Manual","Manual"],offline:["Offline","Sin conexión"],backToLive:["Back to live","Volver al directo"],demoS:["Demo","Demo"],demo:["Demo / replay","Demo / repetición"],play:["Play","Reproducir"],pause:["Pause","Pausa"],restart:["Restart","Reiniciar"],speed:["Speed","Velocidad"],goNow:["Go to now playing","Ir a Ahora"],
 cond:["Conductor","Director"],sr:["Stage right ←","Derecha del escenario ←"],sl:["→ Stage left","→ Izquierda del escenario"],audC:["Audience ↓","Público ↓"],hint:["Hover or tap a section · Esc closes","Pasa el ratón o toca una sección · Esc cierra"],
 fAll:["All","Todas"],str:["Strings","Cuerda"],ww:["Woodwinds","Madera"],br:["Brass","Metal"],pc:["Percussion","Percusión"],who:["Who plays in","Quién toca en"],
-range:["Pitch range","Registro"],low:["Low","Grave"],high:["High","Agudo"],midC:["Middle C","Do central"],unp:["No fixed pitch: rhythm and colour","Sin altura fija: ritmo y color"],role:["Role in the orchestra","Papel en la orquesta"],ton:["Tonight","Esta noche"],aud:["Audience","Público"],inter:["Intermission","Descanso"],me:["Juanjo","Juanjo"],min:["min","min"]
+range:["Pitch range","Registro"],low:["Low","Grave"],high:["High","Agudo"],midC:["Middle C","Do central"],unp:["No fixed pitch: rhythm and colour","Sin altura fija: ritmo y color"],role:["Role in the orchestra","Papel en la orquesta"],ton:["Tonight","Esta noche"],aud:["Audience","Público"],inter:["Intermission","Descanso"],min:["min","min"]
 };
 /* ---------- glossary ---------- */
 const G={
@@ -349,7 +345,7 @@ sonata:["Sonata form","Forma sonata","The classic plan for a movement: present t
 const S=[
 {id:"vn1",ab:"Vln I",r:[70,190],a:[180,135],in:"msk",n:"13",nm:["First violins","Violines primeros"],d:["The highest strings and usually the main melody. The concertmaster sits at the front, nearest the conductor.","Las cuerdas más agudas y casi siempre la melodía principal. El concertino se sienta delante, junto al director."],t:["Watch them in the Shostakovich Largo, where the violins split into three groups instead of two.","Fíjate en ellos en el Largo de Shostakóvich, donde los violines se dividen en tres grupos en lugar de dos."]},
 {id:"vn2",ab:"Vln II",r:[70,190],a:[135,90],in:"msk",n:"15",nm:["Second violins","Violines segundos"],d:["The same instrument as the first violins, with a different part: harmony, inner lines and rhythm.","El mismo instrumento que los primeros, con otra parte: armonía, voces interiores y ritmo."],t:["In the Figaro overture they race along with the firsts from the very first second.","En la obertura de Fígaro corren junto a los primeros desde el primer segundo."]},
-{id:"va",ab:"Violas",r:[70,190],a:[90,50],in:"msk",n:"8",nm:["Violas (that’s me)","Violas (aquí estoy yo)"],d:["A little larger than a violin and a fifth lower: a darker, warmer voice. The violas fill the middle of the harmony.","Algo más grande que el violín y una quinta más grave: una voz más oscura y cálida. Las violas rellenan el centro de la armonía."],t:["In the Schubert, listen under the famous cello melody: the violas and clarinets play the off-beat rhythm that rocks it along.","En el Schubert, escucha bajo la famosa melodía de los violonchelos: violas y clarinetes tocan el ritmo a contratiempo que la mece."]},
+{id:"va",ab:"Violas",r:[70,190],a:[90,50],in:"msk",n:"8",nm:["Violas","Violas"],d:["A little larger than a violin and a fifth lower: a darker, warmer voice. The violas fill the middle of the harmony.","Algo más grande que el violín y una quinta más grave: una voz más oscura y cálida. Las violas rellenan el centro de la armonía."],t:["In the Schubert, listen under the famous cello melody: the violas and clarinets play the off-beat rhythm that rocks it along.","En el Schubert, escucha bajo la famosa melodía de los violonchelos: violas y clarinetes tocan el ritmo a contratiempo que la mece."]},
 {id:"vc",ab:"Cellos",r:[70,190],a:[50,0],in:"msk",n:"12",nm:["Cellos","Violonchelos"],d:["Played sitting, held between the knees. The range of a human voice, from bass to tenor.","Se tocan sentados, entre las rodillas. Tienen el registro de la voz humana, de bajo a tenor."],t:["They open the Schubert, almost in a whisper, with the basses, and then sing its best-known tune.","Abren el Schubert casi en un susurro, con los contrabajos, y después cantan su melodía más conocida."]},
 {id:"cb",ab:"Basses",r:[190,290],a:[50,20],in:"msk",n:"6",nm:["Double basses","Contrabajos"],d:["The largest and lowest strings, played standing or on a tall stool. The floor of the orchestra’s sound.","Las cuerdas más grandes y graves; se tocan de pie o en un taburete alto. El suelo del sonido de la orquesta."],t:["The first notes of the Schubert come from them and the cellos, deep in the dark.","Las primeras notas del Schubert salen de ellos y de los chelos, en la oscuridad."]},
 {id:"hp",ab:"Harp",r:[190,290],a:[20,0],in:"k",n:"1",nm:["Harp","Arpa"],d:["47 strings and 7 pedals that change the key. Gentle, but cuts through the orchestra.","47 cuerdas y 7 pedales que cambian la tonalidad. Suave, pero se oye a través de la orquesta."],t:["Only in the Shostakovich: listen for it in the Largo and in the quiet passage of the finale.","Solo en el Shostakóvich: búscala en el Largo y en el pasaje tranquilo del final."]},
@@ -379,7 +375,7 @@ intro:[[0,"Schubert wrote two movements of this [[symphony|symphony]] at 25, the
 facts:[[0,"It begins unlike any symphony before it: not with a fanfare, but with a quiet, dark murmur in the cellos and basses.","Empieza como ninguna sinfonía anterior: no con una fanfarria, sino con un murmullo oscuro y suave de chelos y contrabajos."],
 [1,"At the 1865 premiere, Herbeck added the lively finale of Schubert’s Third Symphony so the concert would end with a bang.","En el estreno de 1865, Herbeck añadió el final animado de la Tercera Sinfonía de Schubert para que el concierto acabara con fuerza."],
 [2,"Schubert sketched a third movement, a [[scherzo|scherzo]], and even orchestrated its first page. Both finished movements are in triple time, which may be one reason he did not continue.","Schubert esbozó un tercer movimiento, un [[scherzo|scherzo]], y llegó a orquestar su primera página. Los dos movimientos terminados son ternarios, quizá una razón por la que no siguió."]],
-mv:[{n:["I. Allegro moderato","I. Allegro moderato"],d:"14",l:[[0,"The opening: cellos and basses alone, almost in a whisper. Then the violins start a nervous shimmer and the oboe and clarinet sing a lonely tune.","El comienzo: chelos y contrabajos solos, casi en un susurro. Después los violines empiezan un temblor nervioso y oboe y clarinete cantan una melodía solitaria."],[0,"Next comes one of the most famous melodies ever written, sung by the cellos. Underneath, the violas (me!) and clarinets rock it with an off-beat rhythm.","Llega una de las melodías más famosas jamás escritas, cantada por los chelos. Debajo, las violas (¡yo!) y los clarinetes la mecen con un ritmo a contratiempo."],[1,"Listen for sudden silences, then loud crashing chords: Schubert loves to break the calm without warning.","Escucha los silencios repentinos y luego los acordes fuertes: a Schubert le encanta romper la calma sin avisar."]]},
+mv:[{n:["I. Allegro moderato","I. Allegro moderato"],d:"14",l:[[0,"The opening: cellos and basses alone, almost in a whisper. Then the violins start a nervous shimmer and the oboe and clarinet sing a lonely tune.","El comienzo: chelos y contrabajos solos, casi en un susurro. Después los violines empiezan un temblor nervioso y oboe y clarinete cantan una melodía solitaria."],[0,"Next comes one of the most famous melodies ever written, sung by the cellos. Underneath, the violas and clarinets rock it with an off-beat rhythm.","Llega una de las melodías más famosas jamás escritas, cantada por los chelos. Debajo, las violas y los clarinetes la mecen con un ritmo a contratiempo."],[1,"Listen for sudden silences, then loud crashing chords: Schubert loves to break the calm without warning.","Escucha los silencios repentinos y luego los acordes fuertes: a Schubert le encanta romper la calma sin avisar."]]},
 {n:["II. Andante con moto","II. Andante con moto"],d:"11",l:[[0,"A calmer, brighter world after the darkness of the first movement. The tempo is [[andante|walking pace]].","Un mundo más tranquilo y luminoso tras la oscuridad del primero. El tempo es [[andante|a paso de caminar]]."],[1,"A solo clarinet begins the sad second theme, then a solo oboe continues it.","Un clarinete solo empieza el triste segundo tema y un oboe solo lo continúa."],[2,"The symphony ends softly, in E major, not in its home key of B minor. It sounds complete, and also a little like a question.","La sinfonía acaba suave, en mi mayor, no en su tonalidad de si menor. Suena completa y, a la vez, un poco como una pregunta."]]}]},
 {inter:true},
 {id:"k",comp:"Dmitri Shostakovich (1906–1975)",ti:["Symphony No. 5 in D minor, Op. 47","Sinfonía n.º 5 en re menor, op. 47"],pm:["1937 · 4 movements · about 45 minutes","1937 · 4 movimientos · unos 45 minutos"],
@@ -400,9 +396,9 @@ mv:[{n:["I. Moderato","I. Moderato"],d:"16",l:[[0,"A jagged, leaping opening in 
    URL overrides: ?start=HH:MM (today) or ?start=YYYY-MM-DDTHH:MM. */
 const TL = {
   date: "2026-12-05",          // reference concert date, local date of the venue
-  start: "19:10",              // step 1 (Settle in) begins at 7:10 pm; concert 7:30 pm
+  start: "19:25",              // step 1 (Settle in) begins at 7:25 pm; concert 7:30 pm; window 111 min
   steps: [                     // 13 entries, Appendix C order; minutes per step
-    { durMin: 20, cues: [] },  // 1 Settle in
+    { durMin: 5,  cues: [] },  // 1 Settle in
     { durMin: 2,  cues: [] },  // 2 Tuning
     { durMin: 1,  cues: [] },  // 3 Conductor walks on
     { durMin: 5,  cues: [] },  // 4 Mozart overture
@@ -419,7 +415,7 @@ const TL = {
 };
 /* ---------- tracker steps ---------- */
 const T=[
-{w:["Before it starts","Antes de empezar"],h:["Settle in","Acomódate"],c:3,d:"",l:[[0,"Keep this page open, switch your phone to silent or Do Not Disturb, and dim the screen. The tracker follows the concert by itself. If the signal drops, it keeps the last step and you can move it by hand. Find me on the stage tab: violas, on the right side, third stand.","Deja esta página abierta, pon el teléfono en silencio o No molestar y baja el brillo. El seguimiento avanza solo con el concierto. Si se pierde la señal, mantiene el último paso y puedes moverlo a mano. Búscame en la pestaña del escenario: violas, a la derecha, tercer atril."]]},
+{w:["Before it starts","Antes de empezar"],h:["Settle in","Acomódate"],c:3,d:"",l:[[0,"Keep this page open, switch your phone to silent or Do Not Disturb, and dim the screen. The tracker follows the concert by itself. If the signal drops, it keeps the last step and you can move it by hand.","Deja esta página abierta, pon el teléfono en silencio o No molestar y baja el brillo. El seguimiento avanza solo con el concierto. Si se pierde la señal, mantiene el último paso y puedes moverlo a mano."]]},
 {w:["Before it starts","Antes de empezar"],h:["The tuning","La afinación"],c:1,d:"",l:[[0,"The [[concertmaster|concertmaster]] walks on: clap. The oboe plays an A and everyone tunes to it.","Sale el [[concertmaster|concertino]]: aplaude. El oboe da un La y todos afinan con él."]]},
 {w:["Before it starts","Antes de empezar"],h:["The conductor walks on","Sale el director"],c:1,d:"",l:[[0,"Clap, then silence. The music starts when the baton goes up.","Aplaude y luego silencio. La música empieza cuando sube la batuta."]]},
 {p:0,m:0,c:2},
@@ -438,12 +434,12 @@ const RULES=[
 ["Bravo!","¡Bravo!","At the end, cheering and standing up are part of the fun.","Al final, gritar ‘bravo’ y ponerse en pie forma parte de la fiesta."]
 ];
 const JNOTE=[
-["Thank you, folks, for showing up tonight. It truly means a lot to feel your energy from the stage. I hope this is a chance for you to (re)connect with a different kind of live music, full of power and emotion.","Gracias, amigos, por venir esta noche. De verdad significa mucho sentir vuestra energía desde el escenario. Ojalá sea una oportunidad para (re)conectar con otro tipo de música en directo, llena de fuerza y de emoción."],
-["If this is your first symphony orchestra concert, just embrace the experience and let your mind flow with the music. I always find it very entertaining to picture what situation the music is evoking in my mind.","Si es vuestro primer concierto de orquesta sinfónica, simplemente disfrutad de la experiencia y dejad que vuestra mente fluya con la música. A mí siempre me resulta muy entretenido imaginar qué situación me evoca la música."],
-["Please use this program to navigate the pieces and enrich your experience with curiosities and facts. I would highlight two moments to listen for:","Usad este programa para navegar por las obras y enriquecer la experiencia con curiosidades y datos. Yo destacaría dos momentos para escuchar:"],
+["Thank you, folks, for showing up tonight. It truly means a lot to us to feel your energy from the stage. We hope this is a chance for you to (re)connect with a different kind of live music, full of power and emotion.","Gracias, amigos, por venir esta noche. De verdad significa mucho para nosotros sentir vuestra energía desde el escenario. Ojalá sea una oportunidad para (re)conectar con otro tipo de música en directo, llena de fuerza y de emoción."],
+["If this is your first symphony orchestra concert, just embrace the experience and let your mind flow with the music. We always find it very entertaining to picture what situation the music is evoking in our minds.","Si es vuestro primer concierto de orquesta sinfónica, simplemente disfrutad de la experiencia y dejad que vuestra mente fluya con la música. A nosotros siempre nos resulta muy entretenido imaginar qué situación nos evoca la música."],
+["Please use this program to navigate the pieces and enrich your experience with curiosities and facts. We would highlight two moments to listen for:","Usad este programa para navegar por las obras y enriquecer la experiencia con curiosidades y datos. Nosotros destacaríamos dos momentos para escuchar:"],
 ["•The opening of Schubert’s symphony, first movement|Just hold your breath while the cellos play one of the most breathtaking opening melodies in classical music.","•El comienzo del primer movimiento de la sinfonía de Schubert|Contened la respiración mientras los chelos tocan una de las melodías iniciales más sobrecogedoras de la música clásica."],
-["•The ending of Shostakovich’s symphony, fourth movement|While composing this symphony, Shostakovich was under pressure from the artistic demands of Stalin’s Communist Party to glorify communism in his work. Is this epic finale a true celebration of communist triumph, or a hidden parody that criticizes it? I want to hear your thoughts.","•El final del cuarto movimiento de la sinfonía de Shostakóvich|Mientras componía esta sinfonía, Shostakóvich estaba bajo la presión de las exigencias artísticas del Partido Comunista de Stalin para ensalzar el comunismo en su obra. ¿Es este final épico una verdadera celebración del triunfo comunista, o una parodia que lo critica en secreto? Quiero saber qué pensáis."],
-["I hope you have a warm evening, and I look forward to seeing you at future concerts.","Espero que paséis una velada muy agradable, y ojalá os vea en futuros conciertos."]
+["•The ending of Shostakovich’s symphony, fourth movement|While composing this symphony, Shostakovich was under pressure from the artistic demands of Stalin’s Communist Party to glorify communism in his work. Is this epic finale a true celebration of communist triumph, or a hidden parody that criticizes it? We want to hear your thoughts.","•El final del cuarto movimiento de la sinfonía de Shostakóvich|Mientras componía esta sinfonía, Shostakóvich estaba bajo la presión de las exigencias artísticas del Partido Comunista de Stalin para ensalzar el comunismo en su obra. ¿Es este final épico una verdadera celebración del triunfo comunista, o una parodia que lo critica en secreto? Queremos saber qué pensáis."],
+["We hope you have a warm evening, and we look forward to seeing you at future concerts.","Esperamos que paséis una velada muy agradable, y ojalá os veamos en futuros conciertos."]
 ];
 
 /* ---------- state ---------- */
@@ -499,8 +495,6 @@ function drawMap(){
   let h=[230,440,470].map(r=>`<path class="guide" d="M${CX-r} ${CY}A${r} ${r} 0 0 1 ${CX+r} ${CY}"/>`).join("");
   h+=S.map(s=>{const g=GEO[s.id];const m=pt((g[0]+g[1])/2,(g[2]+g[3])/2);
     return `<g class="w${isOn(s)?"":" off"}${sel===s.id?" sel":""}" style="--c:${famC(FAM[s.id])};--fs:${fs}px" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.nm[L()])}"><path d="${arc(...g)}"/><text x="${m[0]}" y="${m[1]}">${esc(LAB[s.id][short?2:L()])}</text></g>`}).join("");
-  const me=pt(188,76);
-  h+=`<g class="me" pointer-events="none"><circle class="ring" cx="${me[0]}" cy="${me[1]}" r="9"/><circle cx="${me[0]}" cy="${me[1]}" r="8"/></g>`;
   h+=`<g class="pod"><circle cx="${CX}" cy="${CY}" r="58" stroke-dasharray="3 5" opacity=".5"/><circle cx="${CX}" cy="${CY}" r="34"/><circle cx="${CX}" cy="${CY}" r="4" style="fill:var(--ink);stroke:none"/></g>`;
   h+=`<text x="${CX}" y="${CY+66}" style="fill:var(--ink-subtle);font-family:var(--serif);font-variant:small-caps" font-size="${Math.max(15,13/sc)}" letter-spacing="3" text-anchor="middle">${esc(u("cond").toLowerCase())}</text>`;
   $("map").innerHTML=h;
@@ -619,7 +613,7 @@ function parseStart(){
 }
 const startMs=parseStart();
 /* conn: "live" = in window · "offline" = before start, at/after end, or no valid start · "demo" = replay started (until reload) */
-let conn="offline",liveStep=null,demoMode=false,demoT=0,demoOn=false,speed=60,demoTimer=null,lastTick=0;
+let conn="offline",liveStep=null,demoMode=false,demoT=0,demoOn=false,speed=30,demoTimer=null,lastTick=0;
 const stepAt=t=>{let i=0;while(i<NS-1&&t>=START[i+1])i++;return i};
 const mode=()=>conn==="offline"?"offline":step===liveStep?(conn==="demo"?"demo":"live"):"manual";
 /* where the timeline is now: {c: conn, i: live step or null} */
@@ -661,7 +655,7 @@ function drawDemo(){
   $("dc").innerHTML=`<div class="row"><button class="btn pri" id="dPlay" aria-pressed="${demoOn}">${esc(u(demoOn?"pause":"play"))}</button><button class="btn" id="dRe">${esc(u("restart"))}</button><span class="lbl">${esc(u("speed"))}</span><div class="seg" role="group" aria-label="${esc(u("speed"))}">${[1,30,60].map(x=>`<button data-spd="${x}" aria-pressed="${speed===x}">${x}×</button>`).join("")}</div></div><p class="clk" id="dclk"></p>`;
   drawClock();
 }
-const T0=(()=>{const s=/^(\d{1,2}):(\d{2})$/.exec(TL.start);return s?+s[1]*60+ +s[2]:19*60+10})();
+const T0=(()=>{const s=/^(\d{1,2}):(\d{2})$/.exec(TL.start);return s?+s[1]*60+ +s[2]:19*60+25})();
 const clock=t=>{const m=(T0+Math.floor(t/60))%1440,h=Math.floor(m/60),mm=String(m%60).padStart(2,"0");return lang==="es"?`${h}:${mm}`:`${(h+11)%12+1}:${mm} ${h<12?"am":"pm"}`};
 function drawClock(){const c=$("dclk");if(c)c.textContent=`${u("step")} ${stepAt(demoT)+1} ${u("of")} ${NS} · ${clock(demoT)}`}
 
@@ -716,7 +710,7 @@ function render(){
   document.querySelectorAll("#lvlSeg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.lvl===lvl));
   drawMap();drawProgram();drawTracker();drawDemo();drawEtc();
 }
-const VIEWS=["now","stage","program","etiquette","juanjo"];
+const VIEWS=["now","stage","program","etiquette","note"];
 const curView=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"now";
 function route(){
   const v=curView();liveChanged();

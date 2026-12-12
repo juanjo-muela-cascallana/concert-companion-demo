@@ -31,3 +31,9 @@ Decisions approved by Juan and routine decisions made by the PM.
 | 2026-12-10 | Repo created: github.com/juanjo-muela-cascallana/concert-companion-demo (public, empty) via gh CLI on Mac | Concert PM | Approved by Juan; gh 2.106.1 in ~/.local/bin |
 | 2026-12-10 | Root index.html redirects to app/ so Pages root URL works | Concert PM | Static file, no library |
 | 2026-12-10 | MVP automated QA: 269/269 rows pass (29 checks, file:// + http). Step timing within 0.5 s. Phone tests pending | Concert PM | docs/qa-mvp-01.md |
+| 2026-12-10 | Repo contents: app, docs, qa, mockups, README, root redirect, v10 ref. Excluded: tasks/, logs/, product spec md, app/shots | Concert PM | Pushed 9e7d92b to main |
+| 2026-12-10 | Deploy approved: GitHub Pages main / root. Live tests on iPhone only (no Android available) | Juan | Done criterion "2 phones iOS+Android" cannot be fully met; flag at Phase 3 gate |
+| 2026-12-10 | GitHub Pages live: root + /app/ return 200 (15:27 PT) | Concert PM | Deploy approved by Juan 15:14 |
+| 2026-12-11 | iPhone live test PASS (0 bugs) | Juan | Phase 3 live test, iOS |
+| 2026-12-11 | Demo tweaks approved (Option 1, before Phase 3 gate): settling 5 min (TL.start 19:25, window 111 min), demo default speed 30x, stage personal dot removed, note rewritten as "orchestra team" (id #note) | Juan | Task P3-04. Timeline schedule only; musical program unchanged
+| 2026-12-11 | P3-04 built (claude via TRIAGE, 63 s) and QA 278/278 PASS. Builder also removed unused UI key "me" and "(me!)" notes in Schubert I | Concert PM | QA script updated for 19:25 / 111 min timeline, #note, 30x default
