@@ -37,3 +37,6 @@ Decisions approved by Juan and routine decisions made by the PM.
 | 2026-12-11 | iPhone live test PASS (0 bugs) | Juan | Phase 3 live test, iOS |
 | 2026-12-11 | Demo tweaks approved (Option 1, before Phase 3 gate): settling 5 min (TL.start 19:25, window 111 min), demo default speed 30x, stage personal dot removed, note rewritten as "orchestra team" (id #note) | Juan | Task P3-04. Timeline schedule only; musical program unchanged
 | 2026-12-11 | P3-04 built (claude via TRIAGE, 63 s) and QA 278/278 PASS. Builder also removed unused UI key "me" and "(me!)" notes in Schubert I | Concert PM | QA script updated for 19:25 / 111 min timeline, #note, 30x default
+| 2026-12-11 | Phase 3 gate approved; Android gap resolved via Option 1 (iOS device + Playwright Chromium emulation); start Phase 4 (Iterate) | Juan | Commit 18d1554, QA 278/278 PASS |
+
+| 2026-12-11 | Phase 4 Round 1: "Play Concert Demo" button in the Offline status strip (EN "Play Concert Demo", ES "Reproducir demo"). Click = playDemo() at 30× and go to Now. Hidden in Live, Demo, Manual | Juan | Task P4-01 (claude via TRIAGE, 36 s). Button shown on every screen while offline; strip wraps to 2 lines. QA 320/320 PASS |

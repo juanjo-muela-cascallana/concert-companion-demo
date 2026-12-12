@@ -56,3 +56,9 @@ _Updated 10 Dec 2026, 10:55 AM PT
 - P3-04 demo tweaks DONE (TRIAGE claude, 63 s): 5 min settling (TL 19:25, 111 min), demo default 30x, stage dot removed, note = orchestra team (#note).
 - Automated QA rerun: 278/278 PASS (run 2 had one http timing flake, runs 3-4 clean). Report: docs/qa-mvp-01.md.
 - Next: push to main, verify Pages, then Phase 3 gate memo (Android gap open).
+- 17:35 P3-04 demo tweaks live (commit 18d1554). Automated QA 278/278 PASS. Phase 3 gate memo + survey sent to Juan.
+- 17:40 Phase 3 CLOSED (approved by Juan; Android = Option 1 iOS + Chromium emulation). Phase 4 (Iterate) STARTED. Awaiting Round 1 feedback.
+
+## 11 Dec 5:58 PM PT
+- Phase 4 R1 DONE: P4-01 Play Concert Demo button in Offline strip (TRIAGE claude, 36 s). Automated QA 320/320 PASS (278 old + 42 new). Screenshot app/shots/strip-390-en-offline-demo-btn.png.
+- Next: push to main, verify Pages, report to Juan.

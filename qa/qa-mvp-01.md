@@ -1,6 +1,6 @@
-# QA report: MVP app (P3-01 build + P3-04 demo tweaks), automated (P3-02)
+# QA report: MVP app (P3-01 build + P3-04 demo tweaks + P4-01 demo button), automated (P3-02)
 
-Date: 11 Dec 2026, 5:33 PM PT (rerun after P3-04). App: `app/index.html` (82,273 bytes, md5 661568d8…). First run 10 Dec 2026, 3:08 PM PT: 269/269 on the P3-01 build.
+Date: 11 Dec 2026, 5:55 PM PT (rerun after P4-01; app md5 1da264a2…, 83008 bytes). Earlier: 5:33 PM PT after P3-04. App: `app/index.html` (82,273 bytes, md5 661568d8…). First run 10 Dec 2026, 3:08 PM PT: 269/269 on the P3-01 build.
 Script: `/workspace/cc-qa/mvp/qa-mvp.mjs`. Run: `cd /workspace/cc-qa && node mvp/qa-mvp.mjs`.
 All rows: `/workspace/cc-qa/mvp/report-rows.md` and `results.json`.
 Environments: `file://` and a local http server. Clock: Playwright `page.clock`, PT time zone.
@@ -14,7 +14,8 @@ Widths 360, 390, 768, 1280. Languages EN, ES.
 | Extra checks X1–X3 | 6 | 0 | 0 |
 | P3-01 AC2 row (2.5) | 2 | 0 | 0 |
 | P3-04 checks (a–d: no personal refs, no dot, TL 19:25/111 min, #note + sig + 30x default) | 7 | 0 | 0 |
-| **Total rows (rerun 11 Dec, after P3-04)** | **278** | **0** | **0** |
+| P4-01 checks P4-1…P4-4 (Play Concert Demo button) | 42 | 0 | 0 |
+| **Total rows (rerun 11 Dec, after P4-01)** | **320** | **0** | **0** |
 
 Rerun history 11 Dec: run 1 = 4 fails (QA expectations still on old 20 min timeline; script updated). Run 2 = 2 fails (check 15, http, boundary 12 → 13 "no change within 12 s"; one-off timing flake in the test harness). Runs 3 and 4 = 278/0/0. Boundary delay max 0.50 s.
 
@@ -53,6 +54,10 @@ One environment artifact: on http, one row logged `favicon.ico` 404. The browser
 | 27 | New intro line, EN/ES; old "Tap Next…" gone | 4/0 | ok |
 | 28 | No secrets | 1/0 | 1 grep hit: Spanish word "secreto" in concert content. Not a secret |
 | 29 | No new external requests | 2/0 | only Google Fonts (as v10) |
+| P4-1 | Offline strip: "Play Concert Demo" / "Reproducir demo" visible, ≥ 44 px, inside viewport, zero overflow, 360/390/768/1280, EN/ES | 16/0 | ok |
+| P4-2 | Button also on stage/program/etiquette/note while offline, 360/390 | 16/0 | ok, no overflow |
+| P4-3 | Click → Demo at 30×, strip = Demo, button hides, step 1 first, goes to Now, advances (7.5 min demo in 15 s) | 8/0 | ok, from Now and Stage, EN/ES |
+| P4-4 | No button in Live; Manual shows only Back to live | 2/0 | ok |
 | X1 | Page open before start → start → Live | 2/0 | ok |
 | X2 | Desktop sidebar below sticky header when strip wraps | 2/0 | both 95 px |
 | X3 | DST fall-back (1 Nov 2026) inside window | 2/0 | elapsed time correct |
@@ -103,9 +108,16 @@ Deviations and observations (all minor, no fix needed):
 - Also removed by the builder (not in the spec): unused UI key `me`, "(me!)" / "(¡yo!)" in Schubert I notes.
 - Case-insensitive grep: 0 matches for juanjo, that's me, aquí estoy yo, glowing dot, punto que brilla, third stand, tercer atril, Búscame.
 
+## P4-01 Play Concert Demo button (11 Dec 2026)
+
+- Strip, offline only: outlined burgundy button "Play Concert Demo" / "Reproducir demo", 44 px high, no animation. Strip wraps to 2 lines (button below the label on narrow screens).
+- Click: `playDemo()` at 30×, goes to Now, strip shows Demo, button hides.
+- Not shown in Live, Demo, Manual. Manual keeps "Back to live".
+- All 278 earlier rows still pass. Screenshot: `app/shots/strip-390-en-offline-demo-btn.png`.
+
 ## Verdict
 
-P3-04 (demo tweaks) applied and verified. Ready to push. iPhone live test PASS (Juan, 11 Dec). Android not tested.
+P3-04 (demo tweaks) and P4-01 (demo button) applied and verified (320/320). iPhone live test PASS (Juan, 11 Dec). Android not tested.
 Still open: manual Android phone test (no Android phone available). Checklist: `docs/manual-phone-checklist.md`.
 
 ## Screenshots (390 px, ES, longest title "Sinfonía n.º 5 · IV. Allegro non troppo")

@@ -672,6 +672,55 @@ for (const [env, base] of BASES) {
   await ctx.close();
 }
 
+
+// ---------- P4-01: Play Concert Demo button in the Offline strip ----------
+const PD = { en: 'Play Concert Demo', es: 'Reproducir demo' };
+const pdInfo = page => page.evaluate(() => {
+  const b = document.querySelector('#strip [data-pdemo]');
+  const r = b?.getBoundingClientRect();
+  return { has: !!b, text: b?.textContent.trim() || '', h: r ? +r.height.toFixed(1) : 0, right: r ? +r.right.toFixed(1) : 0, left: r ? +r.left.toFixed(1) : 0, sw: document.documentElement.scrollWidth, iw: window.innerWidth, stripH: +document.getElementById('strip').getBoundingClientRect().height.toFixed(1), vis: b ? getComputedStyle(b).visibility !== 'hidden' && r.width > 0 : false };
+});
+for (const [env, base] of BASES) for (const lang of ['en', 'es']) for (const width of [360, 390, 768, 1280]) {
+  const { ctx, page, errs } = await open(base, { width, lang });
+  const i = await pdInfo(page);
+  let sh = '';
+  if (env === 'file' && lang === 'en' && width === 390) sh = await shot(page, 'strip-390-en-offline-demo-btn.png', '#strip');
+  rec('P4-1', 'P4-01: Offline strip shows "Play Concert Demo" button: visible, ≥44 px high, inside viewport, zero horizontal overflow', env, lang.toUpperCase(), width, i.has && i.vis && i.text === PD[lang] && i.h >= 44 && i.right <= i.iw && i.left >= 0 && i.sw <= i.iw && errs.length === 0, `text="${i.text}", height=${i.h}, left=${i.left}, right=${i.right}, scrollWidth=${i.sw}, innerWidth=${i.iw}, strip height=${i.stripH}, errors=${errs.length}`, sh);
+  await ctx.close();
+}
+// button also shown on other screens while offline (any view), no overflow
+for (const [env, base] of BASES) for (const width of [360, 390]) for (const v of ['stage', 'program', 'etiquette', 'note']) {
+  const { ctx, page } = await open(base, { width });
+  await page.evaluate(v => { location.hash = '#' + v; }, v); await page.waitForTimeout(150);
+  const i = await pdInfo(page);
+  rec('P4-2', 'P4-01: Offline strip button also on other screens, no overflow', env, 'EN', width, i.has && i.h >= 44 && i.right <= i.iw && i.sw <= i.iw, `view=${v}, height=${i.h}, right=${i.right}, scrollWidth=${i.sw}/${i.iw}`);
+  await ctx.close();
+}
+// click starts Demo at 30x, from any screen
+for (const [env, base] of BASES) for (const lang of ['en', 'es']) for (const view of ['now', 'stage']) {
+  const { ctx, page, errs } = await open(base, { lang });
+  if (view !== 'now') { await page.evaluate(v => { location.hash = '#' + v; }, view); await page.waitForTimeout(150); }
+  await page.click('#strip [data-pdemo]'); await page.waitForTimeout(150);
+  const s0 = await S(page);
+  const hash = await page.evaluate(() => location.hash || '#now');
+  await page.evaluate(() => document.getElementById('demo').open = true);
+  const ctl = await page.evaluate(() => ({ spd: document.querySelector('[data-spd][aria-pressed="true"]')?.dataset.spd, play: document.getElementById('dPlay')?.getAttribute('aria-pressed'), clk: document.getElementById('dclk')?.innerText || '' }));
+  await page.clock.runFor(15000); // 15 s real = 7.5 min at 30x → past step 1 (5 min) and step 2 (2 min)
+  const s1 = await S(page); const p1 = await pdInfo(page);
+  rec('P4-3', 'P4-01: Click on strip button starts Demo at 30×: strip = Demo, button hides, step 1 first, goes to Now, demo advances', env, lang.toUpperCase(), 390, isDemo(s0) && s0.liveMark === 1 && s0.shown === 1 && hash === '#now' && ctl.spd === '30' && ctl.play === 'true' && !p1.has && s1.liveMark >= 3 && isDemo(s1) && errs.length === 0, `from=${view}, strip="${s0.strip}", step=${s0.shown}, hash=${hash}, speed pressed=${ctl.spd}, playing=${ctl.play}, clock="${ctl.clk}"; after 15 s: "${s1.strip}" step=${s1.liveMark}, button=${p1.has}, errors=${errs.length}`);
+  await ctx.close();
+}
+// not shown in Live; Manual keeps only Back to live
+for (const [env, base] of BASES) {
+  const { ctx, page } = await open(base, { query: '?start=19:25', time: at(2) });
+  const s = await S(page); const i = await pdInfo(page);
+  await page.click('#nx'); await page.waitForTimeout(150);
+  const m = await S(page); const im = await pdInfo(page);
+  rec('P4-4', 'P4-01: No "Play Concert Demo" button in Live; Manual shows only Back to live', env, 'EN', 390, isLive(s) && !i.has && m.b2l && !im.has, `live strip="${s.strip}", button=${i.has}; manual strip="${m.strip}", b2l=${m.b2l}, button=${im.has}`);
+  await ctx.close();
+}
+
+
 await browser.close();
 server.close();
 

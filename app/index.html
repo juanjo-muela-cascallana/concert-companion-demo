@@ -211,13 +211,15 @@ details.mv li{margin:0 0 var(--s3)}
 
 /* Status strip under the top bar, every screen. 31 px + 1 px rule; grows to 2 lines only when the text needs it. */
 .strip{border-top:1px solid var(--rule)}
-.strip .si{display:flex;align-items:center;gap:var(--s3);max-width:1100px;margin:0 auto;padding:0 var(--s6);min-height:31px;font-size:15px;line-height:1.4;color:var(--ink-muted)}
-.strip .tx{flex:1;padding:5px 0;overflow-wrap:break-word}
+.strip .si{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s3);row-gap:0;max-width:1100px;margin:0 auto;padding:0 var(--s6);min-height:31px;font-size:15px;line-height:1.4;color:var(--ink-muted)}
+.strip .tx{flex:1 1 12em;min-width:0;padding:5px 0;overflow-wrap:break-word}
 .strip .lv{color:var(--accent);font-variant:small-caps;letter-spacing:.12em;text-transform:lowercase}
 .strip.off .si,.strip.off .lv{color:var(--ink-subtle)}
 .strip button{flex:none;position:relative;font:inherit;font-style:italic;color:var(--accent);background:none;border:0;padding:0 var(--s1);min-height:44px;min-width:44px;margin:-6px 0;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .strip.off button{color:var(--ink-subtle)}
-@media(max-width:430px){.strip .si{padding:0 var(--s4);gap:var(--s2)}.strip .lv{letter-spacing:.06em}}
+/* Play Concert Demo: offline only. Quiet outlined button, burgundy accent border, no fill, no motion. */
+.strip .pdemo,.strip.off .pdemo{flex:0 1 auto;max-width:100%;min-height:44px;min-width:44px;margin:4px 0;padding:0 var(--s3);border:1px solid var(--accent);background:none;color:var(--accent);font-style:normal;text-decoration:none;white-space:normal;text-align:center;line-height:1.25}
+@media(max-width:430px){.strip .si{padding:0 var(--s4);column-gap:var(--s2)}.strip .lv{letter-spacing:.06em}.strip .pdemo,.strip.off .pdemo{padding:0 var(--s2)}}
 </style>
 </head>
 <body>
@@ -310,7 +312,7 @@ all:["Whole orchestra","Toda la orquesta"],tap:["Tap a section on the plan or a 
 players:["players","músicos"],plays:["Playing in","Toca en"],notTonight:["Not in this piece: listen to who is.","No toca en esta obra: escucha a quien sí."],
 prev:["Back","Atrás"],next:["Next","Siguiente"],step:["Step","Paso"],of:["of","de"],
 clapY:["Applause is welcome","Puedes aplaudir"],clapN:["Hold your applause","No aplaudas todavía"],listen:["Listen for","Escucha"],
-live:["Live","En directo"],manual:["Manual","Manual"],offline:["Offline","Sin conexión"],backToLive:["Back to live","Volver al directo"],demoS:["Demo","Demo"],demo:["Demo / replay","Demo / repetición"],play:["Play","Reproducir"],pause:["Pause","Pausa"],restart:["Restart","Reiniciar"],speed:["Speed","Velocidad"],goNow:["Go to now playing","Ir a Ahora"],
+live:["Live","En directo"],manual:["Manual","Manual"],offline:["Offline","Sin conexión"],backToLive:["Back to live","Volver al directo"],demoS:["Demo","Demo"],demo:["Demo / replay","Demo / repetición"],play:["Play","Reproducir"],pause:["Pause","Pausa"],restart:["Restart","Reiniciar"],speed:["Speed","Velocidad"],goNow:["Go to now playing","Ir a Ahora"],playDemo:["Play Concert Demo","Reproducir demo"],
 cond:["Conductor","Director"],sr:["Stage right ←","Derecha del escenario ←"],sl:["→ Stage left","→ Izquierda del escenario"],audC:["Audience ↓","Público ↓"],hint:["Hover or tap a section · Esc closes","Pasa el ratón o toca una sección · Esc cierra"],
 fAll:["All","Todas"],str:["Strings","Cuerda"],ww:["Woodwinds","Madera"],br:["Brass","Metal"],pc:["Percussion","Percusión"],who:["Who plays in","Quién toca en"],
 range:["Pitch range","Registro"],low:["Low","Grave"],high:["High","Agudo"],midC:["Middle C","Do central"],unp:["No fixed pitch: rhythm and colour","Sin altura fija: ritmo y color"],role:["Role in the orchestra","Papel en la orquesta"],ton:["Tonight","Esta noche"],aud:["Audience","Público"],inter:["Intermission","Descanso"],min:["min","min"]
@@ -668,8 +670,9 @@ function drawStrip(){
     :conn==="demo"
     ?`<span class="lv">${esc(u("demoS"))}</span> · ${esc(stepData(liveStep).h)}`
     :`<span class="lv">● ${esc(u("live"))}</span> · ${esc(stepData(liveStep).h)}`;
-  const btn=v!=="now"?`<button data-go="1">${esc(u("goNow"))}</button>`
-    :m==="manual"?`<button class="b2l" data-b2l="1">${esc(u("backToLive"))}</button>`:"";
+  const btn=(v!=="now"?`<button data-go="1">${esc(u("goNow"))}</button>`
+    :m==="manual"?`<button class="b2l" data-b2l="1">${esc(u("backToLive"))}</button>`:"")
+    +(m==="offline"?`<button class="pdemo" data-pdemo="1">${esc(u("playDemo"))}</button>`:"");
   el.innerHTML=`<div class="si"><span class="tx">${tx}</span>${btn}</div>`;
 }
 function liveChanged(){drawStrip();drawDbg()}
@@ -733,6 +736,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.dbg){dbgSet(t.dataset.dbg);return}
   if(t.dataset.b2l){backToLive();return}
   if(t.dataset.go){location.hash="#now";return}
+  if(t.dataset.pdemo){playDemo();if(location.hash!=="#now")location.hash="#now";return}
   if(t.id==="dPlay"){demoOn?stopDemo():playDemo();return}
   if(t.id==="dRe"){restartDemo();return}
   if(t.dataset.spd){speed=+t.dataset.spd;drawDemo();liveChanged();return}
