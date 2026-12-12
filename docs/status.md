@@ -62,3 +62,7 @@ _Updated 10 Dec 2026, 10:55 AM PT
 ## 11 Dec 5:58 PM PT
 - Phase 4 R1 DONE: P4-01 Play Concert Demo button in Offline strip (TRIAGE claude, 36 s). Automated QA 320/320 PASS (278 old + 42 new). Screenshot app/shots/strip-390-en-offline-demo-btn.png.
 - Next: push to main, verify Pages, report to Juan.
+
+## 11 Dec 6:25 PM PT
+- Phase 4 R2: P4-02 language links built (TRIAGE claude). ?lang=en|es + /en/ /es/ redirects. Automated QA 350/350 PASS (320 old + 30 new).
+- Next: push to main, verify Pages /en/ /es/ /app/, send Juan the two links.

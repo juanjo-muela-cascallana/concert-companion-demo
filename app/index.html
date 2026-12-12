@@ -596,6 +596,8 @@ const START=DUR.map((_,i)=>DUR.slice(0,i).reduce((a,b)=>a+b,0)*60);
 const END=START[NS-1];
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return {get:()=>null}}})();
+/* ?lang=en|es (any case) wins over cc_lang; missing or invalid keeps the saved/default language */
+{const ql=(QS.get("lang")||"").toLowerCase();if(ql==="en"||ql==="es")lang=ql;}
 const DEBUG=QS.get("debug")==="1";
 let fakeOff=0; /* ms added to the phone clock; set only by the ?debug=1 panel */
 const nowMs=()=>Date.now()+fakeOff;

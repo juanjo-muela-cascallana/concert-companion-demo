@@ -1,6 +1,6 @@
-# QA report: MVP app (P3-01 build + P3-04 demo tweaks + P4-01 demo button), automated (P3-02)
+# QA report: MVP app (P3-01 build + P3-04 demo tweaks + P4-01 demo button + P4-02 language links), automated (P3-02)
 
-Date: 11 Dec 2026, 5:55 PM PT (rerun after P4-01; app md5 1da264a2…, 83008 bytes). Earlier: 5:33 PM PT after P3-04. App: `app/index.html` (82,273 bytes, md5 661568d8…). First run 10 Dec 2026, 3:08 PM PT: 269/269 on the P3-01 build.
+Date: 11 Dec 2026, 6:25 PM PT (rerun after P4-02; app md5 340946d1…, 83187 bytes). Earlier: 5:55 PM PT after P4-01 (app md5 1da264a2…, 83008 bytes). Earlier: 5:33 PM PT after P3-04. App: `app/index.html` (82,273 bytes, md5 661568d8…). First run 10 Dec 2026, 3:08 PM PT: 269/269 on the P3-01 build.
 Script: `/workspace/cc-qa/mvp/qa-mvp.mjs`. Run: `cd /workspace/cc-qa && node mvp/qa-mvp.mjs`.
 All rows: `/workspace/cc-qa/mvp/report-rows.md` and `results.json`.
 Environments: `file://` and a local http server. Clock: Playwright `page.clock`, PT time zone.
@@ -15,7 +15,8 @@ Widths 360, 390, 768, 1280. Languages EN, ES.
 | P3-01 AC2 row (2.5) | 2 | 0 | 0 |
 | P3-04 checks (a–d: no personal refs, no dot, TL 19:25/111 min, #note + sig + 30x default) | 7 | 0 | 0 |
 | P4-01 checks P4-1…P4-4 (Play Concert Demo button) | 42 | 0 | 0 |
-| **Total rows (rerun 11 Dec, after P4-01)** | **320** | **0** | **0** |
+| P4-02 checks P4-5…P4-7 (?lang=en/es, toggle, /en/ /es/ redirects) | 30 | 0 | 0 |
+| **Total rows (rerun 11 Dec, after P4-02)** | **350** | **0** | **0** |
 
 Rerun history 11 Dec: run 1 = 4 fails (QA expectations still on old 20 min timeline; script updated). Run 2 = 2 fails (check 15, http, boundary 12 → 13 "no change within 12 s"; one-off timing flake in the test harness). Runs 3 and 4 = 278/0/0. Boundary delay max 0.50 s.
 
@@ -58,6 +59,9 @@ One environment artifact: on http, one row logged `favicon.ico` 404. The browser
 | P4-2 | Button also on stage/program/etiquette/note while offline, 360/390 | 16/0 | ok, no overflow |
 | P4-3 | Click → Demo at 30×, strip = Demo, button hides, step 1 first, goes to Now, advances (7.5 min demo in 15 s) | 8/0 | ok, from Now and Stage, EN/ES |
 | P4-4 | No button in Live; Manual shows only Back to live | 2/0 | ok |
+| P4-5 | ?lang=es opens in ES when cc_lang=en; ?lang=en opens in EN when cc_lang=es; case-insensitive (ES/EN); ?lang=fr / empty / missing fall back to saved or default EN; works with ?start= and ?debug=1; file + http | 24/0 | html.lang, strip, button and EN/ES control match expected language |
+| P4-6 | After ?lang=es, EN/ES toggle switches to EN and the choice persists on plain reload | 2/0 | ok |
+| P4-7 | /en/ goes to /app/?lang=en and /es/ goes to /app/?lang=es; extra query + hash kept; opens in that language (http site root) | 4/0 | ok |
 | X1 | Page open before start → start → Live | 2/0 | ok |
 | X2 | Desktop sidebar below sticky header when strip wraps | 2/0 | both 95 px |
 | X3 | DST fall-back (1 Nov 2026) inside window | 2/0 | elapsed time correct |
@@ -126,3 +130,5 @@ Still open: manual Android phone test (no Android phone available). Checklist: `
 - `app/shots/strip-390-es-manual.png`: Manual, 2 lines, "Volver al directo" visible.
 - `app/shots/strip-390-es-offline.png`: Offline, 2 lines, full title visible.
 - `app/shots/topbar-360-es-offline.png`: top bar + strip at 360 px, no overflow.
+
+P4-02 note: redirect pages are tested over http only. Under file:// the browser shows a directory listing for the relative target, not the app index file; this is a file:// limitation, not a GitHub Pages issue.

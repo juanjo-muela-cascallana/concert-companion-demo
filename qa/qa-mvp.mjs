@@ -721,8 +721,67 @@ for (const [env, base] of BASES) {
 }
 
 
+// ---------- P4-02: ?lang=en|es and /en/ /es/ redirect links ----------
+const lgInfo = page => page.evaluate(() => ({
+  html: document.documentElement.lang,
+  btn: document.querySelector('#strip [data-pdemo]')?.textContent.trim() || '',
+  strip: document.getElementById('strip')?.innerText.replace(/\s+/g, ' ').trim() || '',
+  stored: (() => { try { return localStorage.getItem('cc_lang'); } catch (e) { return 'ERR'; } })(),
+  seg: document.querySelector('#langSeg button[aria-pressed="true"]')?.dataset.lang || '',
+}));
+const isLang = (i, l) => i.html === l && i.btn === PD[l] && i.seg === l && (l === 'es' ? /sin conexión/i.test(i.strip) : /offline/i.test(i.strip));
+const L42 = [
+  ['?lang=es', 'en', 'es'], ['?lang=en', 'es', 'en'],
+  ['?lang=ES', 'en', 'es'], ['?lang=EN', 'es', 'en'],
+  ['?lang=fr', 'es', 'es'], ['?lang=fr', 'en', 'en'], ['?lang=fr', null, 'en'], ['?lang=', 'es', 'es'],
+  ['', 'es', 'es'], ['', null, 'en'],
+  ['?lang=es&start=19:25', 'en', 'es'], ['?lang=en&debug=1', 'es', 'en'],
+];
+for (const [env, base] of BASES) for (const [q, saved, want] of L42) {
+  const { ctx, page, errs } = await open(base, { query: q, lang: saved });
+  const i = await lgInfo(page);
+  rec('P4-5', 'P4-02: ?lang=en|es sets the initial language and wins over saved cc_lang; invalid/missing falls back to saved/default', env, 'saved=' + (saved ?? 'none'), 390, isLang(i, want) && errs.length === 0, 'query="' + q + '", want=' + want + ', html.lang=' + i.html + ', button="' + i.btn + '", strip="' + i.strip + '", seg=' + i.seg + ', cc_lang=' + i.stored + ', errors=' + errs.length);
+  await ctx.close();
+}
+// toggle after ?lang= still works and persists
+for (const [env, base] of BASES) {
+  const { ctx, page, errs } = await open(base, { query: '?lang=es', lang: 'en' });
+  await page.click('#langSeg button[data-lang="en"]'); await page.waitForTimeout(150);
+  const t = await lgInfo(page);
+  await page.goto(base, { waitUntil: 'load' }); await page.waitForTimeout(300);
+  const r = await lgInfo(page);
+  rec('P4-6', 'P4-02: After ?lang=es, EN/ES toggle still switches language and the choice persists on plain reload', env, 'ES→EN', 390, isLang(t, 'en') && t.stored === 'en' && isLang(r, 'en') && errs.length === 0, 'after toggle: html.lang=' + t.html + ', cc_lang=' + t.stored + '; plain reload: html.lang=' + r.html + ', button="' + r.btn + '", errors=' + errs.length);
+  await ctx.close();
+}
+// redirect pages /en/ and /es/ (site root served by a second local server)
+const rootServer = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); res.end(); } else { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(d); } });
+});
+await new Promise(r => rootServer.listen(0, '127.0.0.1', r));
+const SITE = 'http://127.0.0.1:' + rootServer.address().port;
+const RB = [['file', 'file://' + ROOT], ['http', SITE]];
+for (const [env, root] of RB.filter(([e]) => e === 'http')) for (const l of ['en', 'es']) for (const extra of ['', '?start=19:25#now']) { // file:// cannot serve directory index; http only
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage(); const errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/favicon\.ico/.test(m.location()?.url || '')) errs.push(m.text() + ' @ ' + (m.location()?.url || '')); });
+  page.on('response', r => { if (r.status() >= 400 && !/favicon\.ico/.test(r.url())) errs.push(r.status() + ' ' + r.url()); });
+  await page.addInitScript(o => { try { if (!sessionStorage.getItem('qa_init')) { localStorage.clear(); localStorage.setItem('cc_lang', o); sessionStorage.setItem('qa_init', '1'); } } catch (e) {} }, l === 'en' ? 'es' : 'en');
+  let status = 'file';
+  const resp = await page.goto(root + '/' + l + '/' + (env === 'file' ? 'index.html' : '') + extra, { waitUntil: 'load' }); if (resp) status = resp.status();
+  await page.waitForURL(/\/app\/\?lang=/, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(400);
+  const url = page.url(); const i = await lgInfo(page);
+  const okUrl = url.includes('/app/?lang=' + l) && (!extra || (url.includes('start=19:25') && url.endsWith('#now')));
+  rec('P4-7', 'P4-02: /' + l + '/ redirects to /app/?lang=' + l + ', keeps extra query + hash, opens in ' + l.toUpperCase(), env, l.toUpperCase(), 390, okUrl && isLang(i, l) && errs.length === 0 && status !== 404, 'from=/' + l + '/' + extra + ', status=' + status + ', final=' + url.replace(root, '') + ', html.lang=' + i.html + ', button="' + i.btn + '", errors=' + errs.length);
+  await ctx.close();
+}
+rootServer.close();
+
 await browser.close();
 server.close();
+
 
 // ---------- report ----------
 const order = n => typeof n === 'number' ? n : 100 + n.charCodeAt(1);
